@@ -250,6 +250,15 @@ def install_readonly_guards(ib, recorder):
         recorder.error_codes.append({"code": int(code), "received_at_utc": utc_now()})
 
     ib.errorEvent += on_error
+    # 2.2.0 caches the quote fast-path and Decoder.wrap handlers at construction.
+    # Rebuild bindings BEFORE connecting; merely replacing wrapper methods loses
+    # price and market-data-type evidence while the library Ticker still updates.
+    if ib.client.isConnected():
+        raise RuntimeError("Install read-only guards before connecting")
+    from ib_async.decoder import Decoder
+
+    ib.client._priceSizeTick = ib.wrapper.priceSizeTick
+    ib.client.decoder = Decoder(ib.wrapper, ib.client.serverVersion())
 
 
 def _new_ib(recorder):

@@ -30,7 +30,7 @@ Open [Portfolio Theta and beta-weighted Delta](../notebooks/strategies/01_portfo
 
 Follow the [TWS, Gateway and optional IBC setup guide](TWS_GATEWAY_IBC_SETUP.md), then open [Notebook 02](../notebooks/connectivity/02_readonly_tws_quotes_greeks.ipynb). It defaults to a synthetic schema example. Connecting requires explicit Paper and broker Read-Only confirmations; it observes SPY and at most four qualified options, recording data type, quotes, raw model Greeks and UTC callback receipt times. No positions, account values, orders, executions or what-if requests are fetched. The helper blocks outbound requests outside a narrow quote allowlist and cancels only its own data subscriptions. It never sends an order.
 
-Read the [implementation and evidence limits](READ_ONLY_TWS.md). Offline/mocked tests are not a fresh broker-connected acceptance test. Data may be delayed, frozen, missing or of unknown type. IBC is optional and its original upstream is retired/archived; manual startup remains sufficient. No unattended service or credential-bearing configuration is supplied.
+Read the [implementation and evidence limits](READ_ONLY_TWS.md). Offline/mocked tests are separate from the [limited Paper connection check](READ_ONLY_ACCEPTANCE.md): delayed model fields were observed, but independent quotes and the full automatic notebook path remain unverified. Data may be delayed, frozen, missing or of unknown type. IBC is optional and its original upstream is retired/archived; manual startup remains sufficient. No unattended service or credential-bearing configuration is supplied.
 
 ## Release scope and notices
 
@@ -44,7 +44,7 @@ Read the [common-combo guide](COMMON_COMBOS.md), [third-party notices](../THIRD_
 - Chapters 15–16: distinguish an offline order object from broker authorization, acknowledgment and execution.
 - Chapter 17 and Appendix C: classify evidence as offline, read-only, paper execution or not tested.
 
-Preview 0.1.0-rc4 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Archived connected strategy notebooks, order helpers, CLI execution paths, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
+Preview 0.1.0-rc5 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Archived connected strategy notebooks, order helpers, CLI execution paths, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
 
 ## Downloads and versions
 

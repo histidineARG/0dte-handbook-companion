@@ -14,6 +14,8 @@ Enable the connection only by changing all three explicit notebook flags after t
 
 The reviewed helper calls `connectAsync(readonly=True, fetchFields=StartupFetch(0))`. In the installed **2.2.0** source, that flag combination still invokes the position-initialization method. A narrow subclass overrides that method to return an empty list without an API request. Order, execution and account-update startup fetches are disabled. Cached account identifiers received during the API handshake are used only for Paper-prefix consistency checking and never included in the report. Account holdings and balances are not requested.
 
+The 2.2.0 client caches its price fast-path and some decoder callbacks during construction. The helper rebinds these before connecting so the recorder observes the same market-data-type and price events as the library ticker. A regression test dispatches through the real decoder and cached client path; direct wrapper-only tests would miss this defect.
+
 The socket serializer accepts only the reviewed legacy-protocol message IDs for handshake, server time, contract details, option definitions, market-data type, market subscription and cancellation of this notebook's own data subscriptions. All other IDs—including order submission, cancellation, global cancellation, account and position requests—are rejected before serialization. Regulatory/paid snapshots and extra generic ticks are rejected. Streaming requests use existing market-data entitlements; this does not promise that brokerage market-data subscriptions are free.
 
 This guard is defense in depth, not a Python security sandbox. Edited code and direct access to underlying transport objects can bypass application checks. The broker-side Read-Only setting remains required. `transmit=False` is not used as a safety barrier. This lesson has no order, modification, execution, exercise or what-if workflow. On completion, exception, timeout or task cancellation, the helper cancels its own quote streams and disconnects its own API client; it never cancels orders or disconnects TWS itself.
@@ -39,3 +41,8 @@ No raw broker outputs are committed. Clear notebook outputs before sharing; mark
 - [ib_async source documentation](https://ib-api-reloaded.github.io/ib_async/_modules/ib_async/ib.html): background only; the web docs may describe newer versions. This release's implementation and tests target the locally inspected 2.2.0 source in the pinned environment.
 
 [Book website](https://0dteoption.com/) · [Reader resources](https://0dteoption.com/resources/)
+
+
+### Subsequent limited Paper check
+
+See the [December 9 acceptance summary](READ_ONLY_ACCEPTANCE.md). The connection and some delayed model fields were observed, while independent quotes and the complete automatic notebook path remained unverified. RC5 fixes the cached callback recording issue found during that check. This does not constitute full broker/Gateway/IBC certification.

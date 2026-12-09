@@ -86,7 +86,12 @@ class Event:
 
 def test_outbound_allowlist_blocks_orders_accounts_and_paid_snapshots():
     sent = []
-    client = NS(send=lambda *a, **k: sent.append(a[0]), reqMktData=lambda *a: None)
+    client = NS(
+        send=lambda *a, **k: sent.append(a[0]),
+        reqMktData=lambda *a: None,
+        isConnected=lambda: False,
+        serverVersion=lambda: 0,
+    )
     wrapper = NS(
         **{
             n: lambda *a: None
@@ -339,3 +344,48 @@ def test_ibc_template_is_paper_readonly_and_credential_free():
     assert c["CommandServerPort"] == "0"
     assert c["ExistingSessionDetectedAction"] == "secondary"
     assert c["OverrideTwsApiPort"] == ""
+
+
+def test_decoded_callbacks_and_price_fast_path_reach_recorder(monkeypatch):
+    async def run():
+        from ib_async import Stock
+        from ib_async.client import Client
+
+        monkeypatch.setattr(Client, "send", lambda *args, **kwargs: None)
+        r = lab.Recorder()
+        ib = lab._new_ib(r)
+        monkeypatch.setattr(ib.client, "isReady", lambda: True)
+        c = Stock("SPY", "SMART", "USD", conId=123)
+        ib.reqMktData(c, "", False, False)
+        req_id = next(iter(r.rows))
+        # Exercise the real cached decoder handler, not wrapper methods directly.
+        ib.client.decoder.interpret(["58", "1", str(req_id), "3"])
+        # Exercise the actual Client's cached price fast-path.
+        ib.client._priceSizeTick(req_id, 66, 99, 1)
+        ib.client._priceSizeTick(req_id, 67, 101, 1)
+        ib.client.decoder.interpret(
+            [
+                "21",
+                str(req_id),
+                "83",
+                "0",
+                ".2",
+                ".5",
+                "2",
+                "0",
+                ".04",
+                ".1",
+                "-.03",
+                "100",
+            ]
+        )
+        row = r.report_rows()[0]
+        assert row["observed_data_type"] == 3
+        assert row["valid_independent_bid_ask_pair"] is True
+        assert row["complete_finite_model_fields"] is True
+        assert row["model_greeks"]["tick_type"] == 83
+        assert ib.ticker(c).bid == row["prices"]["bid"]["value"]
+        assert ib.ticker(c).modelGreeks.delta == row["model_greeks"]["delta"]
+        ib.disconnect()
+
+    asyncio.run(run())
