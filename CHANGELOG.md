@@ -1,3 +1,7 @@
+# Public preview 0.1.0-rc4
+
+Adds opt-in read-only Paper TWS/IB Gateway connection, SPY quotes, a bounded option sample and raw model Greeks. Defaults remain offline; no account/position/order/execution/what-if requests. Tested serialization allowlist, startup privacy, callback evidence, timeout/cancellation cleanup and credential-free IBC template. Adds manual setup guides and optional IBC guidance with upstream retirement status. Offline/mocked validation is not a fresh broker-connected or IBC-startup certification. Existing payoff calculations are unchanged.
+
 # Public preview 0.1.0-rc3
 
 Initial public companion release, authorized by the author. Based on reviewed and corrected RC2: 33 passing tests and two offline notebooks. RC3 changes release metadata and reader links only; the calculations and order-object lessons are unchanged. Quant independently reviewed RC1; independent RC3 review is not claimed.

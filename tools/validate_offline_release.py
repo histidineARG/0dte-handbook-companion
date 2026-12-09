@@ -31,13 +31,19 @@ def check_tree(root):
         )
     for name, digest in manifest["files"].items():
         p = (root / name).resolve()
-        if not p.is_relative_to(root.resolve()) or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
+        if (
+            not p.is_relative_to(root.resolve())
+            or hashlib.sha256(p.read_bytes()).hexdigest() != digest
+        ):
             raise ValueError(f"Manifest mismatch: {name}")
     return manifest
 
 
 def run_notebook(path):
+    import ast
+    import asyncio
     import contextlib
+    import inspect
     import io
     import socket
 
@@ -60,7 +66,15 @@ def run_notebook(path):
         if cell["cell_type"] == "code":
             assert not cell["outputs"] and cell["execution_count"] is None
             with contextlib.redirect_stdout(io.StringIO()):
-                exec(compile("".join(cell["source"]), path.name, "exec"), namespace)
+                compiled = compile(
+                    "".join(cell["source"]),
+                    path.name,
+                    "exec",
+                    flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT,
+                )
+                result = eval(compiled, namespace)
+                if inspect.isawaitable(result):
+                    asyncio.run(result)
             count += 1
     orders, contracts, visited = set(), set(), set()
 
@@ -69,7 +83,9 @@ def run_notebook(path):
             return
         visited.add(id(value))
         if isinstance(value, ib_async.Order):
-            assert value.transmit is False and not value.account and value.whatIf is False
+            assert (
+                value.transmit is False and not value.account and value.whatIf is False
+            )
             orders.add(id(value))
         elif isinstance(value, (ib_async.Contract, ib_async.ComboLeg)):
             assert value.conId == 0, "Teaching contracts must be unresolved"
@@ -85,9 +101,14 @@ def run_notebook(path):
 
     for value in namespace.values():
         inspect(value)
-    module = sys.modules[
-        "handbook_ibkr.strategy_lab" if path.name.startswith("00_") else "handbook_ibkr.exposure_lab"
-    ]
+    module_name = (
+        "strategy_lab"
+        if path.name.startswith("00_")
+        else "exposure_lab"
+        if path.name.startswith("01_")
+        else "readonly_lab"
+    )
+    module = sys.modules["handbook_ibkr." + module_name]
     assert Path(module.__file__).resolve().is_relative_to(ROOT / "src")
     return {
         "code_cells": count,
@@ -114,16 +135,27 @@ def main():
             continue
         if p.suffix == ".ipynb":
             n = json.loads(p.read_text())
-            text = "\n".join("".join(c["source"]) for c in n["cells"] if c["cell_type"] == "markdown")
+            text = "\n".join(
+                "".join(c["source"]) for c in n["cells"] if c["cell_type"] == "markdown"
+            )
             result = subprocess.run(
-                [sys.executable, "-B", str(Path(__file__).resolve()), "--notebook", str(p)],
+                [
+                    sys.executable,
+                    "-B",
+                    str(Path(__file__).resolve()),
+                    "--notebook",
+                    str(p),
+                ],
                 cwd=p.parent,
                 env=environment,
+                check=False,
                 capture_output=True,
                 text=True,
             )
             if result.returncode:
-                raise RuntimeError(f"Isolated Notebook failed: {name}\n{result.stderr[-1800:]}")
+                raise RuntimeError(
+                    f"Isolated Notebook failed: {name}\n{result.stderr[-1800:]}"
+                )
             notebooks[name] = json.loads(result.stdout.splitlines()[-1])
         else:
             text = p.read_text()
@@ -135,8 +167,11 @@ def main():
             if not q.exists():
                 broken.append([name, link])
             elif target.fragment and q.suffix == ".md":
-                headings = re.findall(r"^#{1,6}\s+(.+)$", q.read_text(), re.M)
-                anchors = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings}
+                headings = re.findall(r"^#{1,6}\s+(.+)$", q.read_text(), re.MULTILINE)
+                anchors = {
+                    re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")
+                    for h in headings
+                }
                 if unquote(target.fragment) not in anchors:
                     broken.append([name, link])
     if broken:
@@ -161,12 +196,15 @@ def main():
                 ],
                 cwd=ROOT,
                 env=env,
+                check=False,
                 capture_output=True,
                 text=True,
             )
             if result.returncode:
                 raise RuntimeError(result.stdout[-1800:] + result.stderr[-900:])
-            tests = sum(int(x.get("tests", "0")) for x in ET.parse(xml).iter("testsuite"))
+            tests = sum(
+                int(x.get("tests", "0")) for x in ET.parse(xml).iter("testsuite")
+            )
     check_tree(ROOT)
     print(
         json.dumps(

@@ -1,0 +1,20 @@
+# Teaching template only; merge into the matching upstream config for a NEW,
+# isolated Paper profile. Never point IBC at a live user's settings directory.
+# Keep the filled-in local configuration outside this repository.
+# Credentials are intentionally empty: complete login and 2FA manually.
+IbLoginId=
+IbPassword=
+TradingMode=paper
+ReadOnlyApi=yes
+# This is a login-mode option, not the API permission above. Keep normal 2FA.
+ReadOnlyLogin=no
+# Do not take over an already active brokerage session.
+ExistingSessionDetectedAction=secondary
+# Review connection prompts manually; never accept arbitrary remote clients.
+AcceptIncomingConnectionAction=manual
+AcceptNonBrokerageAccountWarning=no
+# Keep IBC's remote command server disabled. No API-port override.
+CommandServerPort=0
+OverrideTwsApiPort=
+OverrideTwsMasterClientID=
+ReloginAfterSecondFactorAuthenticationTimeout=no

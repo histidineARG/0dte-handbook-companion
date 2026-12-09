@@ -5,3 +5,9 @@ __pycache__/
 output/
 .env
 .env.*
+
+# Private working setup; a pristine export must still pass the exact manifest.
+ibc.ini
+config.local.ini
+paper-settings/
+*.log
