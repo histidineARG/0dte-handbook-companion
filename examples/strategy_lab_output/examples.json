@@ -1,0 +1,353 @@
+{
+  "covered_call": {
+    "payoff": {
+      "name": "covered_call",
+      "synthetic": true,
+      "valuation": "expiry only; S >= 0",
+      "legs": [
+        {
+          "kind": "STK",
+          "strike": 0,
+          "qty": 100,
+          "entry": 100,
+          "multiplier": 1
+        },
+        {
+          "kind": "C",
+          "strike": 105,
+          "qty": -1,
+          "entry": 2,
+          "multiplier": 100.0
+        }
+      ],
+      "total_costs_usd": 0.0,
+      "max_profit_usd": 700.0,
+      "max_loss_usd": 9800.0,
+      "unbounded_profit": false,
+      "unbounded_loss": false,
+      "breakevens": [
+        98.0
+      ],
+      "zero_pnl_intervals": []
+    },
+    "order_preview": {
+      "synthetic": true,
+      "connected": false,
+      "executable": false,
+      "account": null,
+      "qualified_contract_ids": null,
+      "transmit": false,
+      "time_in_force_example": "DAY",
+      "quantity": 1,
+      "legs": [
+        {
+          "kind": "STK",
+          "strike": 0,
+          "action": "BUY",
+          "ratio": 100,
+          "existing_position": true,
+          "multiplier": 1
+        },
+        {
+          "kind": "C",
+          "strike": 105,
+          "action": "SELL",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        }
+      ],
+      "entry": {
+        "type": "LMT",
+        "action": "SELL CALL",
+        "limit": 2
+      },
+      "exit_take_profit": {
+        "type": "LMT",
+        "action": "BUY TO CLOSE",
+        "limit": 1.0
+      },
+      "exit_stop_trigger_example": {
+        "type": "STP",
+        "action": "BUY TO CLOSE",
+        "trigger": 3.0
+      },
+      "entry_context": "Requires 100 already-held matching shares; not a buy/write order"
+    }
+  },
+  "short_put": {
+    "payoff": {
+      "name": "short_put",
+      "synthetic": true,
+      "valuation": "expiry only; S >= 0",
+      "legs": [
+        {
+          "kind": "P",
+          "strike": 95,
+          "qty": -1,
+          "entry": 2,
+          "multiplier": 100.0
+        }
+      ],
+      "total_costs_usd": 0.0,
+      "max_profit_usd": 200.0,
+      "max_loss_usd": 9300.0,
+      "unbounded_profit": false,
+      "unbounded_loss": false,
+      "breakevens": [
+        93.0
+      ],
+      "zero_pnl_intervals": []
+    },
+    "order_preview": {
+      "synthetic": true,
+      "connected": false,
+      "executable": false,
+      "account": null,
+      "qualified_contract_ids": null,
+      "transmit": false,
+      "time_in_force_example": "DAY",
+      "quantity": 1,
+      "legs": [
+        {
+          "kind": "P",
+          "strike": 95,
+          "action": "SELL",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        }
+      ],
+      "entry": {
+        "type": "LMT",
+        "action": "SELL PUT",
+        "limit": 2
+      },
+      "exit_take_profit": {
+        "type": "LMT",
+        "action": "BUY TO CLOSE",
+        "limit": 1.0
+      },
+      "exit_stop_trigger_example": {
+        "type": "STP",
+        "action": "BUY TO CLOSE",
+        "trigger": 3.0
+      },
+      "entry_context": "Option-only payoff; separately verify any cash funding or coverage claim"
+    }
+  },
+  "iron_condor": {
+    "payoff": {
+      "name": "iron_condor",
+      "synthetic": true,
+      "valuation": "expiry only; S >= 0",
+      "legs": [
+        {
+          "kind": "P",
+          "strike": 90,
+          "qty": 1,
+          "entry": 0.5,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "P",
+          "strike": 95,
+          "qty": -1,
+          "entry": 1.5,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 105,
+          "qty": -1,
+          "entry": 1.5,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 110,
+          "qty": 1,
+          "entry": 0.5,
+          "multiplier": 100.0
+        }
+      ],
+      "total_costs_usd": 0.0,
+      "max_profit_usd": 200.0,
+      "max_loss_usd": 300.0,
+      "unbounded_profit": false,
+      "unbounded_loss": false,
+      "breakevens": [
+        93.0,
+        107.0
+      ],
+      "zero_pnl_intervals": []
+    },
+    "order_preview": {
+      "synthetic": true,
+      "connected": false,
+      "executable": false,
+      "account": null,
+      "qualified_contract_ids": null,
+      "transmit": false,
+      "time_in_force_example": "DAY",
+      "quantity": 1,
+      "legs": [
+        {
+          "kind": "P",
+          "strike": 90,
+          "action": "BUY",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "P",
+          "strike": 95,
+          "action": "SELL",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 105,
+          "action": "SELL",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 110,
+          "action": "BUY",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        }
+      ],
+      "entry": {
+        "type": "LMT",
+        "action": "BUY BAG",
+        "limit": -2.0
+      },
+      "exit_take_profit": {
+        "action": "SELL SAME BAG",
+        "type": "LMT",
+        "limit": -1.0
+      },
+      "exit_stop_trigger_example": {
+        "action": "SELL SAME BAG",
+        "type": "STP",
+        "trigger": -3.0
+      },
+      "exit_relation": "OCA design example after confirmed entry fill; not sent"
+    }
+  },
+  "iron_butterfly": {
+    "payoff": {
+      "name": "iron_butterfly",
+      "synthetic": true,
+      "valuation": "expiry only; S >= 0",
+      "legs": [
+        {
+          "kind": "P",
+          "strike": 90,
+          "qty": 1,
+          "entry": 1,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "P",
+          "strike": 100,
+          "qty": -1,
+          "entry": 4,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 100,
+          "qty": -1,
+          "entry": 4,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 110,
+          "qty": 1,
+          "entry": 1,
+          "multiplier": 100.0
+        }
+      ],
+      "total_costs_usd": 0.0,
+      "max_profit_usd": 600.0,
+      "max_loss_usd": 400.0,
+      "unbounded_profit": false,
+      "unbounded_loss": false,
+      "breakevens": [
+        94.0,
+        106.0
+      ],
+      "zero_pnl_intervals": []
+    },
+    "order_preview": {
+      "synthetic": true,
+      "connected": false,
+      "executable": false,
+      "account": null,
+      "qualified_contract_ids": null,
+      "transmit": false,
+      "time_in_force_example": "DAY",
+      "quantity": 1,
+      "legs": [
+        {
+          "kind": "P",
+          "strike": 90,
+          "action": "BUY",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "P",
+          "strike": 100,
+          "action": "SELL",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 100,
+          "action": "SELL",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        },
+        {
+          "kind": "C",
+          "strike": 110,
+          "action": "BUY",
+          "ratio": 1,
+          "existing_position": false,
+          "multiplier": 100.0
+        }
+      ],
+      "entry": {
+        "type": "LMT",
+        "action": "BUY BAG",
+        "limit": -6
+      },
+      "exit_take_profit": {
+        "action": "SELL SAME BAG",
+        "type": "LMT",
+        "limit": -3.0
+      },
+      "exit_stop_trigger_example": {
+        "action": "SELL SAME BAG",
+        "type": "STP",
+        "trigger": -9.0
+      },
+      "exit_relation": "OCA design example after confirmed entry fill; not sent"
+    }
+  }
+}
