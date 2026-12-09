@@ -2,6 +2,8 @@
 
 Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, and AI-Assisted Workflows*.
 
+Book website: [0dteoption.com](https://0dteoption.com/) · [Reader resources](https://0dteoption.com/resources/)
+
 Free companion code for the Second Edition. This is a public preview release while the book undergoes final author review. The book is sold separately; no purchase, receipt, email signup or GitHub account is required to download this code.
 
 ## Start offline
