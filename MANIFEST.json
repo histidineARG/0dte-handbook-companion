@@ -55,7 +55,7 @@
     "figures/scripts/fig15-01_paper_architecture.py": "170b5902ef68994dbed68753474dbdf08b4a79a0437476d427ab290aaf3bec36",
     "figures/scripts/fig15-06_offline_condor_preview.py": "8704dc3c32027efd434c8010a295f5e085a69256b3773cab457aca50705197ba",
     "figures/scripts/fig15-a_readonly_network.py": "078b710b0320788e0138246539a4a3b896aa20d3703ecb989524459fcea2442c",
-    "figures/scripts/fig16-01_paper_confirmation.py": "1d5148638f1300946e610184ba7d2b81721fe6ddec5ad93710a48922c221be00",
+    "figures/scripts/fig16-01_paper_confirmation.py": "55b3f6fd8abba513069d4402a525689b634727d25397f2133368aaf26bc0213d",
     "figures/scripts/fig16-b_synthetic_readonly.py": "301cd17014952c778eb4db00f8ed845c190869cc1060dd1df0428efcab8ee61a",
     "figures/scripts/fig16-c_synthetic_stock_preview.py": "c5adcfbeea76ba0a4e372c0037dde72ce76fca6e6e457f63188225771c3efb1d",
     "figures/scripts/fig17-01_guardrail_layers.py": "ed8ee894462316afc805e08ede50b54d37951a92127472a8fec0dcf350722361",

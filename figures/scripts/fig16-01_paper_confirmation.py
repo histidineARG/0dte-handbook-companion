@@ -4,6 +4,7 @@ Pure matplotlib diagram: no data, no network, no broker connection.
 Output: figures/out/fig16-01_paper_confirmation.png and .svg   (run: python figures/scripts/fig16-01_paper_confirmation.py)
 """
 from pathlib import Path
+from matplotlib.transforms import Bbox
 import matplotlib
 import textwrap
 matplotlib.use('Agg')
@@ -20,7 +21,11 @@ def box(a,x,y,w,h,title,body):
  a.text(x+.16,y+h-.51,body,va='top',fontsize=9,linespacing=1.2)
 def arrow(a,x,y,xx,yy):a.annotate('',xy=(xx,yy),xytext=(x,y),arrowprops={'arrowstyle':'->','lw':1.5,'color':'#486579'})
 def save(f,n):
- for ext in ['png','svg']:f.savefig(OUT/f'{n}.{ext}',dpi=200,bbox_inches='tight',facecolor='white')
+ # fixed crop of the book figure (inches), so the PNG keeps the book's 1612 x 1118 px size;
+ # the SVG keeps the tight crop, as before
+ png_bbox=Bbox([[1.15,0.67],[9.210625,6.26]])
+ for ext in ['png','svg']:
+  f.savefig(OUT/f'{n}.{ext}',dpi=200,bbox_inches=png_bbox if ext=='png' else 'tight',facecolor='white')
  plt.close(f)
 f,a=setup('Figure 16-1  Paper confirmation and reconciliation')
 rows=[('1  Deliberate send request','Dry-run remains the default; a connected paper session is required.'),('2  Exact account and routing','Match configured account and session; reject mixed/unexpected logins.'),('3  Data, calendar and risk','Validate contract, quote time/type, entry window, cutoff and aggregate exposure.'),('4  Human confirmation','Require SEND TO PAPER; recheck session identity before the request.')]
@@ -29,6 +34,6 @@ for i,(t,b) in enumerate(rows):
  if i<3:arrow(a,5,y-.08,5,y-.22)
 a.text(.5,1.22,'After request: read broker status, executions, filled/remaining quantity and positions.',fontsize=10,weight='bold')
 a.text(.5,.78,'On timeout: a cancellation request is not a confirmed cancellation; check for racing fills.',fontsize=10)
-a.text(.5,.35,'Design requirements only; archive tests are outside the offline download. No broker execution is certified.',fontsize=10)
+a.text(.5,.35,'Design requirements only; the archive tests ship in the offline download. No broker execution is certified.',fontsize=10)
 save(f,'fig16-01_paper_confirmation')
 print('saved', OUT / 'fig16-01_paper_confirmation.png')
