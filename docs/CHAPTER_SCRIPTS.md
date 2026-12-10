@@ -51,6 +51,10 @@ Archived research references (no brokerage code; see [RESEARCH_ARCHIVE.md](RESEA
 |---|---|
 | `figures/scripts/fig4-09_spx_0dte_volume_cboe.py` (Ch4) | `figures/scripts/fig4-09_spx_0dte_volume_cboe.py` (offline) |
 | `figures/scripts/fig6-08_daily_covered_call_model.py` (Ch6) | same path (network) |
+| `figures/scripts/fig6-08_daily_covered_call_model_book.py`, `fig6-09_0dte_1dte_comparison.py` (Figures 6-8 and 6-9) | same paths (network); the model of Figure 6-9 is `figures/scripts/covered_call_compare.py` |
+| `figures/scripts/fig7-02_fly_vs_condor_payoff_book.py` (Figure 7-1, print layout) | same path (offline) |
+| `scripts/01_download.py` to `scripts/08_spy_metrics.py` "of the data package" (Chapters 1, 2, 5, 7, 9, 12) | `figures/data_package/scripts/01_download.py` to `08_spy_metrics.py` (01 and 07 need the network; see [the package README](../figures/data_package/README.md)) |
+| Figures 14-1, 14-2, 15-1, 15-6, 15-A, 16-1, 16-B, 16-C, 17-1, 18-1, 18-2 (diagrams) | `figures/scripts/fig14-01_teaching_architecture.py`, `fig14-02_validation_stages.py`, `fig15-01_paper_architecture.py`, `fig15-06_offline_condor_preview.py`, `fig15-a_readonly_network.py`, `fig16-01_paper_confirmation.py`, `fig16-b_synthetic_readonly.py`, `fig16-c_synthetic_stock_preview.py`, `fig17-01_guardrail_layers.py`, `fig18-01_teaching_day.py`, `fig18-02_synthetic_dashboard.py` (all offline; the diagrams hold invented values only) |
 | `figures/scripts/model_options.py` (Ch11-13) | same path |
 | `figures/scripts/public_equity.py` (Ch12-13) | same path |
 | `figures/data/public/presidential_events.csv` (Ch12) | same path |
@@ -109,3 +113,4 @@ it. If a fill happens anyway, close the position yourself in TWS.
 * Private option data. The chapter-by-chapter research archive (`notebooks/chapters/`, `figures/scripts/`)
   is now included as sanitized public-data copies; see [RESEARCH_ARCHIVE.md](RESEARCH_ARCHIVE.md).
 * Unattended IBC and systemd launch units.
+* The scripts and screenshots behind Figures 15-4, 15-8 to 15-10, 16-2 and 16-D to 16-G. They show output of real paper sessions and delayed broker market data; the book prints them as images only. The diagram-only figures of Chapters 14 to 18 are included (see the map above), and [RESEARCH_ARCHIVE.md](RESEARCH_ARCHIVE.md#not-included) lists every exclusion.

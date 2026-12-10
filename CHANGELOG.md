@@ -1,4 +1,12 @@
-# Unreleased (fold the chapter 24 folders into the standard layout; no version bump)
+# Public preview 0.1.0-rc8
+
+Closes the gaps found when every code, chart and notebook reference of the Second Edition was checked against this repository.
+
+* **Data package.** Adds the nine scripts the book cites as `scripts/01_download.py` to `scripts/08_spy_metrics.py` ("the data package") as `figures/data_package/scripts/` (`01_download`, `02_ch5_stats`, `03_vrp`, `04_structures_kelly`, `04b_sensitivity`, `05_charts`, `06_worked_examples`, `07_beta_table`, `08_spy_metrics`, plus `pipeline_common.py`), with a README. Every path is relative; downloads go to `figures/data/cache/data_package/` and results to `figures/out/data_package/` (both git-ignored). The charts they write were byte-identical to the book's files and the Chapter 7 results matched exactly when checked against a fresh download; results that use Yahoo's adjusted close agree to about 7 digits (Yahoo restates adjusted history). `09_build_docx.py` is not included.
+* **Figure scripts.** Adds scripts for the diagrams and figures that had none: Figures 14-1, 14-2, 15-1, 15-6, 15-A, 16-1, 16-B, 16-C, 17-1, 18-1 and 18-2 (offline, invented values only), Figure 6-9 (`fig6-09_0dte_1dte_comparison.py` with the model in `covered_call_compare.py`), and the printed versions of Figures 6-8 and 7-1 (`fig6-08_daily_covered_call_model_book.py`, `fig7-02_fly_vs_condor_payoff_book.py`). With the matplotlib version that drew each book image they reproduce it pixel for pixel. Adds `figures/data/public/fig15-06_condor_inputs.json` (invented legs).
+* **Not included**, and now documented in `docs/RESEARCH_ARCHIVE.md` and `docs/CHAPTER_SCRIPTS.md`: the figures and screenshots built from real paper-session output and delayed broker data (15-4, 15-8 to 15-10, 16-2, 16-D to 16-G), real session notebooks, and unattended launch templates.
+* Adds `tests/test_data_package_and_diagrams.py` (offline, sockets blocked): runs the data-package scripts on synthetic prices, renders every diagram script and unit-tests the covered-call model against an independent implementation of the first version's rules.
+* Includes the folder fold below (the two Chapter 16 example notebooks move into `notebooks/chapters/`, `scripts/ch24/` becomes `scripts/ch16/`). No broker code was added or changed.
 
 Moves the two Chapter 16 example notebooks from `notebooks/ch24/` into `notebooks/chapters/` (file names
 `ch24_ex1_spxw_chain_delta_iv.ipynb` and `ch24_ex2_paper_iron_condor.ipynb` kept), folds the old
@@ -6,7 +14,7 @@ Moves the two Chapter 16 example notebooks from `notebooks/ch24/` into `notebook
 `scripts/ch24/` to `scripts/ch16/`, next to `scripts/ch15/`. All references in the docs, the cron example,
 the tests and the notebook generator follow. The offline validator now decides by file name: it executes
 the two `ch24_ex*` notebooks and syntax-checks the archived research notebooks in the same folder. No
-code behaviour changed. The Second Edition manuscript still cites the old paths.
+code behaviour changed.
 
 # Public preview 0.1.0-rc7
 

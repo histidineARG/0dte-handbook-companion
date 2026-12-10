@@ -1,6 +1,6 @@
 # Research archive: chapter notebooks and figure scripts
 
-Educational use only; nothing here is investment advice. The Second Edition cites two kinds of "archived research references": the chapter notebooks in `notebooks/chapters/` (old 24-chapter numbering in the file names) and the figure scripts in `figures/scripts/`. This page lists every file, what it needs and whether it runs. All numbers the scripts print are public-data or modeled results; option values labelled MODEL are Black-Scholes values, not quotes.
+Educational use only; nothing here is investment advice. The Second Edition cites two kinds of "archived research references": the chapter notebooks in `notebooks/chapters/` (old 24-chapter numbering in the file names) and the figure scripts in `figures/scripts/`. A third group, the nine scripts of the book's data package, is in `figures/data_package/` (see [below](#data-package-figuresdata_package)). This page lists every file, what it needs and whether it runs. All numbers the scripts print are public-data or modeled results; option values labelled MODEL are Black-Scholes values, not quotes.
 
 ## Running
 
@@ -13,7 +13,7 @@ jupyter lab notebooks/chapters/ch12_0dte_volume_majority_of_spx.ipynb
 * Python 3.12. The notebooks find the repository root through `pyproject.toml` and put `figures/scripts` on the path.
 * **Network:** scripts marked "runs (network)" download daily history from Yahoo Finance (`yfinance`) and Cboe index CSVs (VIX, VIX9D, VIX1D) the first time and cache it in `figures/data/cache/` (git-ignored). Data end date: `FIG_END` (default 2026-10-30); `FIG_REFRESH=1` forces a new download. Yahoo Finance data is subject to Yahoo's terms (personal use).
 * Output goes to `figures/out/` (PNG, SVG and `figure_stats.json`; git-ignored).
-* The offline test suite never downloads anything. It checks syntax, imports, file references and that no private strings appear in these folders (`tests/test_research_archive.py`); one test renders Figure 4-9 offline when pandas and matplotlib are installed.
+* The offline test suite never downloads anything. It checks syntax, imports, file references and that no private strings appear in these folders (`tests/test_research_archive.py`); one test renders Figure 4-9 offline when pandas and matplotlib are installed. `tests/test_data_package_and_diagrams.py` runs the data-package scripts on synthetic prices, renders every diagram script and unit-tests the covered-call model, all with sockets blocked.
 
 ## What "needs your own data" means
 
@@ -69,10 +69,21 @@ Each notebook ran end to end on Python 3.12 with network access; every `SKIPPED`
 
 ## Figure scripts (`figures/scripts/`)
 
-Shared modules: `common.py` (downloads, cache, print style, `figure_stats.json`), `book.py` (notebook helpers: `figure()`, loaders), `public_equity.py` (public daily price helpers for Chapters 12 and 13), `model_options.py` (Black-Scholes one-day structures from public data), `own_chains.py` (own-data analysis, see above). Public data committed in `figures/data/public/`: `cboe_spx_0dte_volume.csv` (published Cboe figures with source URLs), `presidential_events.csv` and `tariff_events.csv` (market-moving events, one source URL per row), `mag7_correlation_matrices.csv` (correlations only).
+Shared modules: `common.py` (downloads, cache, print style, `figure_stats.json`), `book.py` (notebook helpers: `figure()`, loaders), `public_equity.py` (public daily price helpers for Chapters 12 and 13), `model_options.py` (Black-Scholes one-day structures from public data), `own_chains.py` (own-data analysis, see above), `covered_call_compare.py` (the fixed-rule 0DTE and 1DTE covered-call model behind Figure 6-9). Public data committed in `figures/data/public/`: `cboe_spx_0dte_volume.csv` (published Cboe figures with source URLs), `presidential_events.csv` and `tariff_events.csv` (market-moving events, one source URL per row), `mag7_correlation_matrices.csv` (correlations only), `fig15-06_condor_inputs.json` (invented legs for Figure 15-6).
 
 | Script | Status | What it draws |
 |---|---|---|
+| `fig14-01_teaching_architecture.py` | runs offline | Fig 14-1 (2026 edition): teaching architecture of the code / observation / human-action workflow. Pure diagram, no data. |
+| `fig14-02_validation_stages.py` | runs offline | Fig 14-2 (2026 edition): from research to a supervised live decision, with the gate between stages. Pure diagram. |
+| `fig15-01_paper_architecture.py` | runs offline | Fig 15-1 (2026 edition): the advanced local paper workflow. Pure diagram. |
+| `fig15-06_offline_condor_preview.py` | runs offline | Fig 15-6 (2026 edition): offline iron-condor teaching preview from the invented legs in `figures/data/public/fig15-06_condor_inputs.json` (credit USD 200, maximum loss USD 300, breakevens 93 / 107). Not a broker screen. |
+| `fig15-a_readonly_network.py` | runs offline | Fig 15-A (2026 edition): reference network diagram for a remote read-only query (topology only). Pure diagram. |
+| `fig16-01_paper_confirmation.py` | runs offline | Fig 16-1 (2026 edition): paper confirmation and reconciliation flow. Pure diagram. |
+| `fig16-b_synthetic_readonly.py` | runs offline | Fig 16-B (2026 edition): synthetic read-only query layout with invented fields; nothing is connected. |
+| `fig16-c_synthetic_stock_preview.py` | runs offline | Fig 16-C (2026 edition): fictional stock-instruction preview with invented values; no broker connection. |
+| `fig17-01_guardrail_layers.py` | runs offline | Fig 17-1 (2026 edition): the layers of checks before a paper order (intended checks, not guarantees). Pure diagram. |
+| `fig18-01_teaching_day.py` | runs offline | Fig 18-1 (2026 edition): teaching day, ET schedule with Central Time reference. Pure diagram. |
+| `fig18-02_synthetic_dashboard.py` | runs offline | Fig 18-2 (2026 edition): synthetic teaching dashboard; every value is invented (net liquidation USD 250,000, snapshot 15:40 ET). Also writes the values to `figures/out/`. |
 | `fig21-01_regime_hit_rates.py` | needs your own data | Fig 21-01 (2026 edition, new): how often the next-day SPX move stayed inside the implied move, by trend x |
 | `fig21-01_regime_hit_rates_model.py` | runs (network) | Fig 21-01 MODEL (book Figure 11-1): how often the next-day S&P 500 move stayed inside the modeled |
 | `fig21-02_win_rate_by_regime.py` | needs your own data | Fig 21-02 (2026 edition, new): win rate and mean P/L of five short-premium structures on SPXW next-day |
@@ -151,10 +162,35 @@ Shared modules: `common.py` (downloads, cache, print style, `figure_stats.json`)
 | `fig6-06_covered_call_payoff.py` | runs offline | Fig 6-06 (1st ed. image47, a third-party-style diagram): covered call P/L at expiration. |
 | `fig6-07_covered_call_roll_schematic.py` | runs offline | Fig 6-07: REPLACEMENT for 1st ed. images 48-50 (thinkorswim order tickets for a covered call, |
 | `fig6-08_daily_covered_call_model.py` | runs (network) | Fig 6-08 MODEL (replaces the end-of-day-quote version of 1st-ed. image51): the book's daily SPY covered-call |
+| `fig6-08_daily_covered_call_model_book.py` | runs (network) | Fig 6-8 as printed in the 2026 edition: the same 1DTE covered-call model and published Cboe BXM / BXMW indices as the script above, in the print layout (reads the numbers recorded by the first script when `figure_stats.json` exists and reports any difference). |
+| `fig6-09_0dte_1dte_comparison.py` | runs (network) | Fig 6-9 (2026 edition, new): fixed-rule 0DTE versus 1DTE covered-call models and SPY, Nov 10, 2022 to Oct 30, 2026, with the $0.02-per-sale haircut and the 0.85x / 1.00x / 1.15x volatility scenarios (model in `covered_call_compare.py`; also writes the numbers behind Tables 6-1 and 6-2). |
 | `fig7-01_kelly_growth.py` | runs (network) | Fig 7-01 (2026 edition, new): expected log growth vs bet size for model-priced 0DTE SPX |
 | `fig7-02_fly_vs_condor_payoff.py` | runs offline | Fig 7-02 (2026 edition, new): expiry P/L in sigma units, iron fly vs ~10-delta iron condor, |
+| `fig7-02_fly_vs_condor_payoff_book.py` | runs offline | Fig 7-1 as printed in the 2026 edition: the same iron butterfly and iron condor normal-model payoff in the monochrome print layout (legend below the plot). |
 | `fig7-03_iron_butterfly_risk_profile.py` | runs (network) | Fig 7-03 (1st ed. images 53+54): SPY iron butterfly 445/450/450/455, credit $2.81. |
 | `fig7-04_iron_condor_risk_profile.py` | runs (network) | Fig 7-04 (1st ed. images 55+56): SPY iron condor 443/447/453/457, credit $1.01. |
+
+## Data package (`figures/data_package/`)
+
+The book cites nine scripts of "the data package" as `scripts/01_download.py` to `scripts/08_spy_metrics.py` (Chapters 1, 2, 5, 7, 9 and 12); in this repository they are in `figures/data_package/scripts/`. They download public Yahoo Finance and Cboe history, recompute the book's Chapter 5 statistics, the implied-versus-realized variance tables, the model-priced iron butterfly and iron condor results with Kelly sizing, the Chapter 2 beta table and SPY metrics, and draw ten print charts. Run order, outputs and the comparison with the book's files are in [figures/data_package/README.md](../figures/data_package/README.md).
+
+| Script | Status | What it does |
+|---|---|---|
+| `01_download.py` | runs (network) | Downloads SPY, QQQ and ^GSPC (Yahoo Finance) and VIX, VIX9D and VIX1D (Cboe) to `figures/data/cache/data_package/`. |
+| `02_ch5_stats.py` | needs 01 | Chapter 5 statistics of SPY daily, overnight, intraday and swing moves for the first-edition window and the full window. |
+| `03_vrp.py` | needs 01 | Implied variance (VIX, VIX1D) against subsequently realized variance, 30-day and one-day horizons. |
+| `04_structures_kelly.py` | needs 03 | Model-priced one-day iron butterflies and iron condors, 2022-05-16 to 2026-10-30, and Kelly sizing (Black-Scholes at the VIX1D open, assumed cost per leg). |
+| `04b_sensitivity.py` | needs 03, 04 | Edge and Kelly fraction against the volatility assumption and cost. |
+| `05_charts.py` | needs 02, 03, 04 | The print charts for Chapters 5 and 7 (300 dpi PNG). |
+| `06_worked_examples.py` | needs 01, 04 | The Chapter 7 worked examples: beta-weighted delta, Greek targets, Kelly. |
+| `07_beta_table.py` | runs (network) | Chapter 2 two-year betas against SPY for 13 tickers. |
+| `08_spy_metrics.py` | needs 01 | Chapter 2 SPY CAGR, volatility, Sharpe, Sortino and drawdown examples. |
+
+`pipeline_common.py` holds the shared folders and loaders. Outputs go to `figures/out/data_package/` and downloads to `figures/data/cache/data_package/`; both are git-ignored.
+
+## Matching the book's images
+
+The diagram scripts reproduce the book's PNG files pixel for pixel (largest per-channel difference 1 of 255, checked on 2026-12-10) when run with the matplotlib version that drew them: 3.9.4 for Figures 6-8, 6-9, 14-1, 14-2, 17-1, 18-1 and 18-2; 3.11.2 (the version pinned in `requirements-tested.txt`) for Figures 7-1, 15-1, 15-6, 15-A, 16-1, 16-B and 16-C. Another version moves text by a few pixels, so the images then differ in size by up to about 15 pixels, but the content is the same. The byte values of a PNG always differ because the file records the matplotlib version.
 
 ## Not included
 
@@ -162,5 +198,7 @@ Shared modules: `common.py` (downloads, cache, print style, `figure_stats.json`)
 |---|---|
 | `figures/scripts/fig4-09_0dte_volume_tue_thu.py` | Needs daily option-volume files that cannot be redistributed. The book cites `fig4-09_spx_0dte_volume_cboe.py` instead (included, offline). |
 | `figures/scripts/fig6-08_daily_covered_call.py` | Needs end-of-day SPY option quotes. The book cites `fig6-08_daily_covered_call_model.py` instead (included, modeled premiums). |
-| Data-package scripts `01_download.py` to `05_charts.py` and `04_structures_kelly.py` | Cited by Chapters 5 and 7 as part of a separate data package, not as `figures/scripts` or `notebooks/chapters` paths. |
+| `figures/data_package/scripts/09_build_docx.py` | Assembles the manuscript file from the chapter text; it holds no data or analysis, so it is not part of the package. |
+| Figures 15-4, 16-2 and 16-D to 16-G, the screenshots of Figures 15-8 to 15-10 and the notebooks of the real paper sessions | They show Interactive Brokers paper-session output and delayed market data, which cannot be redistributed or verified free of account details. The book prints them as images only. The scripts that build the diagram-only figures (14-1, 14-2, 15-1, 15-6, 15-A, 16-1, 16-B, 16-C, 17-1, 18-1, 18-2) are included. |
+| Systemd and other unattended launch templates, live-trading switches | Outside the paper-only, offline-first scope of this package. |
 | Figure PNG/SVG files and cached downloads | Rebuilt by running the scripts. |

@@ -1,0 +1,48 @@
+{
+  "note": "Invented teaching inputs for Fig 15-6: one-lot iron condor, assumed premiums, no broker connection.",
+  "payoff": {
+    "name": "iron_condor",
+    "synthetic": true,
+    "valuation": "expiry only; S >= 0",
+    "legs": [
+      {
+        "kind": "P",
+        "strike": 90,
+        "qty": 1,
+        "entry": 0.5,
+        "multiplier": 100.0
+      },
+      {
+        "kind": "P",
+        "strike": 95,
+        "qty": -1,
+        "entry": 1.5,
+        "multiplier": 100.0
+      },
+      {
+        "kind": "C",
+        "strike": 105,
+        "qty": -1,
+        "entry": 1.5,
+        "multiplier": 100.0
+      },
+      {
+        "kind": "C",
+        "strike": 110,
+        "qty": 1,
+        "entry": 0.5,
+        "multiplier": 100.0
+      }
+    ],
+    "total_costs_usd": 0.0,
+    "max_profit_usd": 200.0,
+    "max_loss_usd": 300.0,
+    "unbounded_profit": false,
+    "unbounded_loss": false,
+    "breakevens": [
+      93.0,
+      107.0
+    ],
+    "zero_pnl_intervals": []
+  }
+}
