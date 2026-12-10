@@ -23,7 +23,7 @@ PRIVATE = [
     "/Us" + "ers/", "/ho" + "me/", "/work" + "space", "bright" + "inside", "git-" + "ignored, never committed",
     "ed" + "2/", "BI" + "LL:", "Claims(", "claims.add", "ib" + "kr/", "HANDBOOK_" + "LIGHT",
 ]
-MODULES = {"common", "book", "public_equity", "model_options", "own_chains"}
+MODULES = {"common", "book", "public_equity", "model_options", "own_chains", "covered_call_compare"}
 # Chapter notebooks the manuscript cites by exact name (old numbering).
 CITED_NOTEBOOKS = [
     "ch01_introduction", "ch02_performance_metrics", "ch03_investment_strategies", "ch04_option_trading_basics",
@@ -31,7 +31,8 @@ CITED_NOTEBOOKS = [
     "ch19_stress_test_aug_5_2024", "ch20_did_0dte_make_markets_fragile", "ch21_bull_regime_bias_0dte_win_rates",
     "ch22_presidential_statements_gaps_swings", "ch23_mag7_concentration_beta_strikes",
 ]
-CITED_SCRIPTS = ["fig4-09_spx_0dte_volume_cboe", "fig6-08_daily_covered_call_model", "model_options", "public_equity"]
+CITED_SCRIPTS = ["fig4-09_spx_0dte_volume_cboe", "fig6-08_daily_covered_call_model", "fig6-09_0dte_1dte_comparison",
+                 "model_options", "public_equity"]
 
 
 def archive_files():
