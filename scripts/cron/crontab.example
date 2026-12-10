@@ -1,0 +1,12 @@
+# crontab -e   (cronie/Vixie cron on most distros honour CRON_TZ; check `man 5 crontab`)
+# All times below are America/New_York. Python re-checks holidays/early closes anyway.
+# Illustrative only. The pre-close check is ALERTS ONLY, uses a read-only API session to a local
+# PAPER TWS/Gateway and never closes anything. EXPECTED_PAPER_ACCOUNT must be set in the
+# environment of the job (for example in a root-readable, mode-600 file you source); never put your
+# account code or any password in this file or in the repository.
+CRON_TZ=America/New_York
+SHELL=/bin/bash
+HB=$HOME/0dte-handbook-companion
+
+# chapter 16, example 3: pre-close risk check (15:35, 15:45 and 15:50 ET on weekdays)
+35,45,50 15 * * 1-5  cd $HB && .venv/bin/python scripts/ch24/preclose_risk_check.py --connect-paper --log logs/preclose.log
