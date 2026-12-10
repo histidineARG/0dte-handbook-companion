@@ -11,3 +11,8 @@ ibc.ini
 config.local.ini
 paper-settings/
 *.log
+
+# Research archive: downloaded data, rendered figures and your own option-chain files
+figures/out/
+figures/data/cache/
+figures/data/own/

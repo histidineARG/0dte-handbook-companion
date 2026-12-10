@@ -127,6 +127,24 @@ def run_notebook(path):
     }
 
 
+def check_archive_notebook(path):
+    """Research-archive notebooks (notebooks/chapters/) need pandas, scipy and network access, so the
+    offline validator does not run them. It checks that they are clean (no outputs) and that every code
+    cell compiles; tests/test_research_archive.py adds hygiene checks."""
+    import ast
+
+    n = json.loads(path.read_text())
+    count = 0
+    for cell in n["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        assert not cell["outputs"] and cell["execution_count"] is None, path.name
+        lines = ["pass" if l.lstrip().startswith("%") else l for l in "".join(cell["source"]).split("\n")]
+        ast.parse("\n".join(lines), filename=path.name)
+        count += 1
+    return {"code_cells": count, "executed": False, "research_archive": True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--notebook", type=Path, help=argparse.SUPPRESS)
@@ -148,25 +166,28 @@ def main():
             text = "\n".join(
                 "".join(c["source"]) for c in n["cells"] if c["cell_type"] == "markdown"
             )
-            result = subprocess.run(
-                [
-                    sys.executable,
-                    "-B",
-                    str(Path(__file__).resolve()),
-                    "--notebook",
-                    str(p),
-                ],
-                cwd=p.parent,
-                env=environment,
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            if result.returncode:
-                raise RuntimeError(
-                    f"Isolated Notebook failed: {name}\n{result.stderr[-1800:]}"
+            if name.startswith("notebooks/chapters/"):
+                notebooks[name] = check_archive_notebook(p)
+            else:
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-B",
+                        str(Path(__file__).resolve()),
+                        "--notebook",
+                        str(p),
+                    ],
+                    cwd=p.parent,
+                    env=environment,
+                    check=False,
+                    capture_output=True,
+                    text=True,
                 )
-            notebooks[name] = json.loads(result.stdout.splitlines()[-1])
+                if result.returncode:
+                    raise RuntimeError(
+                        f"Isolated Notebook failed: {name}\n{result.stderr[-1800:]}"
+                    )
+                notebooks[name] = json.loads(result.stdout.splitlines()[-1])
         else:
             text = p.read_text()
         for link in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", text):

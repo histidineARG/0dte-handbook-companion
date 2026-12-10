@@ -45,6 +45,17 @@ Runnable scripts live in `scripts/`; import-only library code lives in `src/hand
 | Ch16 `tools/build_ch24_notebooks.py` | `tools/build_ch24_notebooks.py` | Regenerates the two notebooks |
 | Ch16 `tests/test_ch24_ai_tws.py` | `tests/test_ai_tws.py`, `tests/test_clock.py`, `tests/test_paper_guard.py`, `tests/test_chapter_scripts.py` | Offline, network blocked |
 
+Archived research references (no brokerage code; see [RESEARCH_ARCHIVE.md](RESEARCH_ARCHIVE.md)):
+
+| Manuscript reference | File in this repository |
+|---|---|
+| `figures/scripts/fig4-09_spx_0dte_volume_cboe.py` (Ch4) | `figures/scripts/fig4-09_spx_0dte_volume_cboe.py` (offline) |
+| `figures/scripts/fig6-08_daily_covered_call_model.py` (Ch6) | same path (network) |
+| `figures/scripts/model_options.py` (Ch11-13) | same path |
+| `figures/scripts/public_equity.py` (Ch12-13) | same path |
+| `figures/data/public/presidential_events.csv` (Ch12) | same path |
+| `notebooks/chapters/ch01_...` to `ch07_...`, `ch11_...`, `ch19_...`, `ch21_...` to `ch23_...` | same paths; Ch9's "ch12_... to ch18_..." and Ch10's `ch20_...` are included too |
+
 The folder name `ch24` is kept because the manuscript cites it, although the content belongs to Chapter 16.
 
 ## Running
@@ -68,6 +79,6 @@ it. If a fill happens anyway, close the position yourself in TWS.
   `ch15/screenshots/`), the stored-output order notebook (`ch15/order_demos.ipynb`) and the old
   subscription notes: they cannot be verified free of account details.
 * The old scripts that sent orders by default, flattened positions or connected unconditionally.
-* Research notebooks that need private option databases, and the chapter-by-chapter research archive
-  (`notebooks/chapters/`). The book labels those references "outside the initial download".
+* Private option data. The chapter-by-chapter research archive (`notebooks/chapters/`, `figures/scripts/`)
+  is now included as sanitized public-data copies; see [RESEARCH_ARCHIVE.md](RESEARCH_ARCHIVE.md).
 * Unattended IBC and systemd launch units.

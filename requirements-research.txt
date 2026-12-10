@@ -1,0 +1,8 @@
+# Optional: public-data research archive (figures/ and notebooks/chapters/).
+# Install together with the tested set:  pip install -r requirements-tested.txt -r requirements-research.txt
+# Tested on Python 3.12. numpy and matplotlib are pinned in requirements-tested.txt.
+# The Yahoo Finance (yfinance) and Cboe downloads need network access; the offline tests do not.
+pandas==3.1.2
+scipy==1.18.1
+yfinance==1.8.0
+nbformat==5.11.1
