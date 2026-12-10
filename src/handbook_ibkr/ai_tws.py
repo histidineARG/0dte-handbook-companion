@@ -1,7 +1,7 @@
 """Chapter 16 helpers: an AI assistant writes the code, the trader owns every order.
 
 Pure functions (testable offline) plus thin wrappers over ib_async calls shared by the Chapter 16
-notebooks and ``scripts/ch24/preclose_risk_check.py``.
+notebooks and ``scripts/ch16/preclose_risk_check.py``.
 
 Guardrails encoded here or in ``handbook_ibkr.paper_guard``:
 

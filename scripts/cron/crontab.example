@@ -9,4 +9,4 @@ SHELL=/bin/bash
 HB=$HOME/0dte-handbook-companion
 
 # chapter 16, example 3: pre-close risk check (15:35, 15:45 and 15:50 ET on weekdays)
-35,45,50 15 * * 1-5  cd $HB && .venv/bin/python scripts/ch24/preclose_risk_check.py --connect-paper --log logs/preclose.log
+35,45,50 15 * * 1-5  cd $HB && .venv/bin/python scripts/ch16/preclose_risk_check.py --connect-paper --log logs/preclose.log

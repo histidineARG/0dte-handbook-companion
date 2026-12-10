@@ -56,6 +56,15 @@ Committed without outputs. The file names keep the old numbering; the book colum
 | `ch22_presidential_statements_gaps_swings.ipynb` | 12 | option-structure sections need your own data; gap, event and model sections run |
 | `ch23_mag7_concentration_beta_strikes.ipynb` | 13 | delta-strike sections need your own data; beta, correlation and model sections run |
 
+The same folder also holds the two Chapter 16 example notebooks that used to sit in `notebooks/ch24/`.
+They are paper-trading examples, not archived research, and are described in
+[CHAPTER_SCRIPTS.md](CHAPTER_SCRIPTS.md#chapter-16-examples-from-research-to-paper-trading):
+
+| Notebook | Book chapter | Needs |
+|---|---|---|
+| `ch24_ex1_spxw_chain_delta_iv.ipynb` | 16 | runs offline (synthetic demo by default); the validator executes it |
+| `ch24_ex2_paper_iron_condor.ipynb` | 16 | runs offline (synthetic demo, dry run by default); the validator executes it |
+
 Each notebook ran end to end on Python 3.12 with network access; every `SKIPPED` message came from a missing own-data file. Removed from the originals: tables that compared the book's claims with recomputed values, links to internal draft files and to notebooks that are not in this repository, and review notes.
 
 ## Figure scripts (`figures/scripts/`)

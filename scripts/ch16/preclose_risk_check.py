@@ -5,9 +5,9 @@ Compares short option strikes with the SPX index level and the time left to the 
 (America/New_York) and prints alerts. It imports no order code and never sends, modifies or
 cancels an order.
 
-    python scripts/ch24/preclose_risk_check.py --demo              # offline, synthetic (the default)
-    python scripts/ch24/preclose_risk_check.py --connect-paper     # local PAPER session, read-only API
-    python scripts/ch24/preclose_risk_check.py --demo --log logs/preclose.log
+    python scripts/ch16/preclose_risk_check.py --demo              # offline, synthetic (the default)
+    python scripts/ch16/preclose_risk_check.py --connect-paper     # local PAPER session, read-only API
+    python scripts/ch16/preclose_risk_check.py --demo --log logs/preclose.log
 
 ``--connect-paper`` needs the environment variable EXPECTED_PAPER_ACCOUNT (your paper
 account code, never written to a file). The check refuses a session whose managed accounts are not

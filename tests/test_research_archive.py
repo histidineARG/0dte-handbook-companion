@@ -44,7 +44,9 @@ def archive_files():
 
 
 def notebooks():
-    return sorted(CHAPTERS.glob("ch*.ipynb"))
+    """The archived research notebooks; the two Chapter 16 example notebooks (ch24_ex*) in the same folder
+    are executed offline by the validator and covered by tests/test_ch24_notebooks.py."""
+    return sorted(p for p in CHAPTERS.glob("ch*.ipynb") if not p.name.startswith("ch24_ex"))
 
 
 def test_all_scripts_parse():
