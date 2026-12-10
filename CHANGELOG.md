@@ -1,3 +1,7 @@
+# Unreleased (research archive; no version bump)
+
+Adds sanitized copies of the archived research references the Second Edition cites: all 20 chapter notebooks under `notebooks/chapters/` (outputs cleared; claim-audit tables, draft links and review notes removed) and 82 figure scripts plus 5 helper modules under `figures/scripts/` (`common.py`, `book.py`, `public_equity.py`, `model_options.py`, `own_chains.py`), with the public CSV files they read in `figures/data/public/`. `fig4-09_spx_0dte_volume_cboe.py` runs offline from `cboe_spx_0dte_volume.csv`; most other scripts download public Yahoo Finance and Cboe history. Sections that were built from end-of-day option-chain files stay marked "requires your own data" (they print `SKIPPED` and each has a public model counterpart); the two figure scripts that read non-distributable files directly are left out. Adds `requirements-research.txt` and a `research` extra, `docs/RESEARCH_ARCHIVE.md`, hygiene and import tests (offline), and teaches the validator to syntax-check, not execute, the archive notebooks. No broker code was added or changed. See [docs/RESEARCH_ARCHIVE.md](docs/RESEARCH_ARCHIVE.md).
+
 # Public preview 0.1.0-rc6
 
 Adds the Chapter 15 and 16 companion code the Second Edition cites: `scripts/ch15/` (read-only connection

@@ -46,6 +46,10 @@ python scripts/ch24/preclose_risk_check.py --demo # synthetic pre-close alerts (
 
 Notebooks: [Chapter 16 example 1](notebooks/ch24/ch24_ex1_spxw_chain_delta_iv.ipynb) (chain, delta, IV) and [example 2](notebooks/ch24/ch24_ex2_paper_iron_condor.ipynb) (iron condor, dry run by default). Connecting needs an explicit flag and your paper account code in `EXPECTED_PAPER_ACCOUNT`; orders also need the typed phrase `SEND TO PAPER`. Paper only; never a live account.
 
+## Research archive (chapter notebooks and figure scripts)
+
+The Second Edition cites archived research references. They are here as sanitized copies: [20 chapter notebooks](notebooks/chapters) (old numbering in the file names) and the [figure scripts](figures/scripts), including `fig4-09_spx_0dte_volume_cboe.py`, which draws Cboe's published SPX 0DTE volume figures offline from a committed CSV. Most scripts download public Yahoo Finance and Cboe history and need network access; install the optional dependencies with `pip install -r requirements-tested.txt -r requirements-research.txt`. A few sections were first built from end-of-day option-chain files that are not distributed: they print `SKIPPED: requires your own data` and each has a public Black-Scholes `*_model` counterpart. [docs/RESEARCH_ARCHIVE.md](docs/RESEARCH_ARCHIVE.md) lists every file, its data source and whether it runs. These are research code, not trading tools: they place no orders and never connect to a broker.
+
 ## Release scope and notices
 
 Read the [common-combo guide](docs/COMMON_COMBOS.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [safe issue-reporting notes](SECURITY.md). The candidate version is recorded in VERSION; the manifest identifies the source commit and hashes of distributed files. The payoff module distributed here contains only the pure functions used by these offline lessons. The repository starts with a sanitized export; private development history is excluded, and the account/order helpers are limited to the paper-only chapter scripts described in the chapter-scripts guide.
@@ -58,7 +62,7 @@ Read the [common-combo guide](docs/COMMON_COMBOS.md), [third-party notices](THIR
 - Chapters 15–16: distinguish an offline order object from broker authorization, acknowledgment and execution.
 - Chapter 17 and Appendix C: classify evidence as offline, read-only, paper execution or not tested.
 
-Preview 0.1.0-rc6 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Added in rc6 for Chapters 15 and 16 (see [chapter scripts](docs/CHAPTER_SCRIPTS.md)): the paper-only order-demo and pre-close scripts under `scripts/`, the Chapter 16 notebooks, and the helper modules they import. They run offline by default; any connection or order needs explicit opt-in, a matching `DU`/`DF` Paper account and a typed confirmation. Archived connected strategy notebooks, the old order scripts, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
+Preview 0.1.0-rc6 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Added in rc6 for Chapters 15 and 16 (see [chapter scripts](docs/CHAPTER_SCRIPTS.md)): the paper-only order-demo and pre-close scripts under `scripts/`, the Chapter 16 notebooks, and the helper modules they import. They run offline by default; any connection or order needs explicit opt-in, a matching `DU`/`DF` Paper account and a typed confirmation. Also added: the [research archive](docs/RESEARCH_ARCHIVE.md) (chapter notebooks and figure scripts built on public data). The old order scripts, historical order demonstrations, private research data and unattended IBC launch scripts remain outside this package.
 
 ## Downloads and versions
 

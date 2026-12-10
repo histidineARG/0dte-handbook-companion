@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN = ("src", "scripts", "notebooks", "tools", "examples", "docs", "tests")
+SCAN = ("src", "scripts", "notebooks", "tools", "examples", "docs", "tests", "figures")
 TEXT = {".py", ".ipynb", ".md", ".example", ".json", ".csv", ".txt", ".toml"}
 PRIVATE_TERMS = ["light" + "box", "option" + "db", "ib_" + "insync", "/Us" + "ers/", "/ho" + "me/", "bright" + "inside"]
 ACCOUNT_CODE = re.compile(r"\b(?:DU|DF)(?=[A-Z0-9]*\d)[A-Z0-9]{3,}\b|\bU[A-Z]?\d{5,}\b")
