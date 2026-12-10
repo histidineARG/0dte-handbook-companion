@@ -76,7 +76,7 @@ def run_notebook(path):
                 if inspect.isawaitable(result):
                     asyncio.run(result)
             count += 1
-    if path.parent.name == "ch24":
+    if path.name.startswith("ch24_ex"):
         # Chapter 16 notebooks run the synthetic offline demo (handbook_ibkr.demo.DemoIB). They hold
         # account-bearing demo order objects by design, so the unresolved/transmit-disabled checks
         # below do not apply; what matters is that no network or real IB object was ever created
@@ -166,7 +166,7 @@ def main():
             text = "\n".join(
                 "".join(c["source"]) for c in n["cells"] if c["cell_type"] == "markdown"
             )
-            if name.startswith("notebooks/chapters/"):
+            if name.startswith("notebooks/chapters/") and not Path(name).name.startswith("ch24_ex"):
                 notebooks[name] = check_archive_notebook(p)
             else:
                 result = subprocess.run(

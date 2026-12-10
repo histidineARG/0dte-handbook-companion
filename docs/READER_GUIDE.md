@@ -39,10 +39,10 @@ The [chapter scripts guide](CHAPTER_SCRIPTS.md) maps each file the book cites. E
 ```bash
 python scripts/ch15/run_order_demos.py            # builds orders, sends nothing
 python scripts/ch15/check_connection.py --demo    # synthetic connection report
-python scripts/ch24/preclose_risk_check.py --demo # synthetic pre-close alerts (alerts only)
+python scripts/ch16/preclose_risk_check.py --demo # synthetic pre-close alerts (alerts only)
 ```
 
-Notebooks: [Chapter 16 example 1](../notebooks/ch24/ch24_ex1_spxw_chain_delta_iv.ipynb) (chain, delta, IV) and [example 2](../notebooks/ch24/ch24_ex2_paper_iron_condor.ipynb) (iron condor, dry run by default). Connecting needs an explicit flag and your paper account code in `EXPECTED_PAPER_ACCOUNT`; orders also need the typed phrase `SEND TO PAPER`. Paper only; never a live account.
+Notebooks: [Chapter 16 example 1](../notebooks/chapters/ch24_ex1_spxw_chain_delta_iv.ipynb) (chain, delta, IV) and [example 2](../notebooks/chapters/ch24_ex2_paper_iron_condor.ipynb) (iron condor, dry run by default). Connecting needs an explicit flag and your paper account code in `EXPECTED_PAPER_ACCOUNT`; orders also need the typed phrase `SEND TO PAPER`. Paper only; never a live account.
 
 ## Release scope and notices
 

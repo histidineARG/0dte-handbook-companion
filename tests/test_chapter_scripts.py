@@ -1,4 +1,4 @@
-"""Offline tests for scripts/ch15, scripts/ch24 and the order snippets. No network, no real IB."""
+"""Offline tests for scripts/ch15, scripts/ch16 and the order snippets. No network, no real IB."""
 
 import importlib.util
 import re
@@ -116,7 +116,7 @@ def test_check_connection_demo_and_refusal(monkeypatch, capsys):
 
 
 def test_preclose_demo_exit_codes_and_refusal(monkeypatch, capsys):
-    mod = load(ROOT / "scripts" / "ch24" / "preclose_risk_check.py", "preclose")
+    mod = load(ROOT / "scripts" / "ch16" / "preclose_risk_check.py", "preclose")
     assert mod.main(["--demo"]) == 2 and "alerts only" in capsys.readouterr().out
     assert mod.main([]) == 2  # the offline demo is the default
     monkeypatch.delenv("EXPECTED_PAPER_ACCOUNT", raising=False)
@@ -126,6 +126,6 @@ def test_preclose_demo_exit_codes_and_refusal(monkeypatch, capsys):
 
 
 def test_scripts_import_no_order_code_where_promised():
-    for name in ("scripts/ch15/check_connection.py", "scripts/ch24/preclose_risk_check.py"):
+    for name in ("scripts/ch15/check_connection.py", "scripts/ch16/preclose_risk_check.py"):
         text = (ROOT / name).read_text()
         assert not re.search(r"placeOrder|handbook_ibkr\.orders|whatIf|LimitOrder|cancelOrder", text), name

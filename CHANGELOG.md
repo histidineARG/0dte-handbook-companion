@@ -1,3 +1,13 @@
+# Unreleased (fold the chapter 24 folders into the standard layout; no version bump)
+
+Moves the two Chapter 16 example notebooks from `notebooks/ch24/` into `notebooks/chapters/` (file names
+`ch24_ex1_spxw_chain_delta_iv.ipynb` and `ch24_ex2_paper_iron_condor.ipynb` kept), folds the old
+`notebooks/ch24/README.md` into `docs/CHAPTER_SCRIPTS.md` (section "Chapter 16 examples"), and renames
+`scripts/ch24/` to `scripts/ch16/`, next to `scripts/ch15/`. All references in the docs, the cron example,
+the tests and the notebook generator follow. The offline validator now decides by file name: it executes
+the two `ch24_ex*` notebooks and syntax-checks the archived research notebooks in the same folder. No
+code behaviour changed. The Second Edition manuscript still cites the old paths.
+
 # Public preview 0.1.0-rc7
 
 Adds sanitized copies of the archived research references the Second Edition cites: all 20 chapter notebooks under `notebooks/chapters/` (outputs cleared; claim-audit tables, draft links and review notes removed) and 82 figure scripts plus 5 helper modules under `figures/scripts/` (`common.py`, `book.py`, `public_equity.py`, `model_options.py`, `own_chains.py`), with the public CSV files they read in `figures/data/public/`. `fig4-09_spx_0dte_volume_cboe.py` runs offline from `cboe_spx_0dte_volume.csv`; most other scripts download public Yahoo Finance and Cboe history. Sections that were built from end-of-day option-chain files stay marked "requires your own data" (they print `SKIPPED` and each has a public model counterpart); the two figure scripts that read non-distributable files directly are left out. Adds `requirements-research.txt` and a `research` extra, `docs/RESEARCH_ARCHIVE.md`, hygiene and import tests (offline), and teaches the validator to syntax-check, not execute, the archive notebooks. No broker code was added or changed. See [docs/RESEARCH_ARCHIVE.md](docs/RESEARCH_ARCHIVE.md).

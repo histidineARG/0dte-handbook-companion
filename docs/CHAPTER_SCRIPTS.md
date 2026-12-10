@@ -35,10 +35,10 @@ Runnable scripts live in `scripts/`; import-only library code lives in `src/hand
 | Ch15 `ch15/snippets/delayed_quote.py` | `scripts/ch15/snippets/delayed_quote.py` | Read-only quote |
 | Ch15 `ch15/run_order_demos.py` | `scripts/ch15/run_order_demos.py` | Offline build by default; `--execute-paper` opt-in |
 | Ch15 read-only check (Listings 15-3, 15-4) | `scripts/ch15/check_connection.py` | `--demo` default; `--connect-paper` read-only |
-| Ch16 `scripts/ch24/preclose_risk_check.py` | `scripts/ch24/preclose_risk_check.py` | Alerts only; exit codes 0/1/2/3 |
+| Ch16 `scripts/ch24/preclose_risk_check.py` (old path) | `scripts/ch16/preclose_risk_check.py` | Alerts only; exit codes 0/1/2/3 |
 | Ch16 `scripts/cron/crontab.example` | `scripts/cron/crontab.example` | Pre-close check only |
-| Ch16 Example 1 notebook | `notebooks/ch24/ch24_ex1_spxw_chain_delta_iv.ipynb` | Offline demo by default |
-| Ch16 Example 2 notebook | `notebooks/ch24/ch24_ex2_paper_iron_condor.ipynb` | `DRY_RUN = True`; send cell needs a permit |
+| Ch16 Example 1 notebook (`notebooks/ch24/...`, old path) | `notebooks/chapters/ch24_ex1_spxw_chain_delta_iv.ipynb` | Offline demo by default |
+| Ch16 Example 2 notebook (`notebooks/ch24/...`, old path) | `notebooks/chapters/ch24_ex2_paper_iron_condor.ipynb` | `DRY_RUN = True`; send cell needs a permit |
 | Ch16 `src/handbook_ibkr/ai_tws.py` | `src/handbook_ibkr/ai_tws.py` | Chain rows, delta picker, condor risk, alerts |
 | Ch16 `src/handbook_ibkr/clock.py` | `src/handbook_ibkr/clock.py` | Rule-based NYSE calendar 2023-2035 |
 | Listings 16-3, 16-6 (`marketdata`, `orders`) | `src/handbook_ibkr/marketdata.py`, `orders.py` | `orders.whatif` needs a `PaperSession` |
@@ -56,14 +56,41 @@ Archived research references (no brokerage code; see [RESEARCH_ARCHIVE.md](RESEA
 | `figures/data/public/presidential_events.csv` (Ch12) | same path |
 | `notebooks/chapters/ch01_...` to `ch07_...`, `ch11_...`, `ch19_...`, `ch21_...` to `ch23_...` | same paths; Ch9's "ch12_... to ch18_..." and Ch10's `ch20_...` are included too |
 
-The folder name `ch24` is kept because the manuscript cites it, although the content belongs to Chapter 16.
+The file names `ch24_ex1_...` and `ch24_ex2_...` and the generator `tools/build_ch24_notebooks.py` keep
+`ch24` because the manuscript cites them that way, although the content belongs to Chapter 16. The
+separate folders `notebooks/ch24/` and `scripts/ch24/` are gone: the two notebooks sit in
+`notebooks/chapters/` with the other chapter notebooks, and the pre-close script sits in `scripts/ch16/`,
+next to `scripts/ch15/`.
+
+## Chapter 16 examples: from research to paper trading
+
+Companion code for Chapter 16 of *The 0DTE Options Handbook*, Second Edition. An AI assistant writes the
+code; the trader reviews it, runs it on a **paper** account, and places every trade.
+
+| File | Example |
+|---|---|
+| [ch24_ex1_spxw_chain_delta_iv.ipynb](../notebooks/chapters/ch24_ex1_spxw_chain_delta_iv.ipynb) | 1. Read-only: SPXW 0DTE chain, IB model delta and IV, smile and a small surface |
+| [ch24_ex2_paper_iron_condor.ipynb](../notebooks/chapters/ch24_ex2_paper_iron_condor.ipynb) | 2. Iron condor as one BAG combo, whatIf, dry-run by default, typed confirmation, paper only, read back fills |
+| [`scripts/ch16/preclose_risk_check.py`](../scripts/ch16/preclose_risk_check.py) | 3. Pre-close risk check for cron/systemd: alerts only, never closes anything |
+
+Shared helpers: [`src/handbook_ibkr/ai_tws.py`](../src/handbook_ibkr/ai_tws.py) (typed confirmation,
+ET expiry, SPXW contract checks, delta strike picker, condor risk, pre-close alerts) and
+[`src/handbook_ibkr/paper_guard.py`](../src/handbook_ibkr/paper_guard.py) (paper-only account gate).
+Tests: `tests/test_ai_tws.py`, `tests/test_paper_guard.py` (offline).
+
+Both notebooks run the **offline demo** by default; every number is synthetic. They connect only when
+you set `ALLOW_PAPER_CONNECTION = True` and name your paper account in the
+`EXPECTED_PAPER_ACCOUNT` environment variable. Regenerate them with
+`python tools/build_ch24_notebooks.py`; they are committed without outputs. The offline validator
+executes these two notebooks (and the older strategy and connectivity notebooks); the archived research
+notebooks in the same folder are only syntax-checked, because they need pandas and network access.
 
 ## Running
 
 ```bash
 python scripts/ch15/run_order_demos.py                  # offline: builds orders, sends nothing
 python scripts/ch15/check_connection.py --demo          # offline: synthetic output
-python scripts/ch24/preclose_risk_check.py --demo       # offline: synthetic alerts, exit code 2
+python scripts/ch16/preclose_risk_check.py --demo       # offline: synthetic alerts, exit code 2
 
 export EXPECTED_PAPER_ACCOUNT=<your paper account code>   # only for the opt-in modes below
 python scripts/ch15/check_connection.py --connect-paper   # read-only
