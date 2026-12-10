@@ -1,4 +1,4 @@
-# Unreleased (branch add-ch15-ch16-companion-scripts; no version bump)
+# Public preview 0.1.0-rc6
 
 Adds the Chapter 15 and 16 companion code the Second Edition cites: `scripts/ch15/` (read-only connection
 check, order-demo script and snippets), `scripts/ch24/preclose_risk_check.py` and `scripts/cron/crontab.example`,

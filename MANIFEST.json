@@ -3,15 +3,15 @@
   "source_commit": "384069739516e3babc41dd31d5e884ac21f2a79b",
   "files": {
     ".gitignore": "ecae8e9d4e04cb8a729017321b0182fae82f71dd1c36c3cfe1b2c3f71d14b3f6",
-    "CHANGELOG.md": "2fa500468314b20ac63b20bda93235a960b2f8e49f0c52f1f8c6fc147a31e64a",
+    "CHANGELOG.md": "4d73c7f3c4845886a44188b345fe3a5bc219a1fb10464a288153842f15057426",
     "LICENSE": "ca48e2a056389047031af64d7f61c59e751c1cf085365f7c1d881544857deaa8",
-    "README.md": "d900fe01adf6baa68c52de05c8af14782e8f26699f4e12944a6c66746dd69450",
+    "README.md": "cb3b141c9b7e18993a98ab52f4d9c34d5643d262631036b2f548a8b29a8c933d",
     "SECURITY.md": "30a5aa53d27c64fe665746176431f814ddacd0e2a235f0af2980f2ba2039eebb",
     "THIRD_PARTY_NOTICES.md": "950985264c53da79f98f680e174931274eef09752fd710e07c3cbcf282117bf9",
-    "VERSION": "531d324846f206f400812dad8d2e84ac5b85c98b8d67600a1e118a800e496dc3",
+    "VERSION": "2c041d50ecf0f36dfba170e247f6176c90bf7b8f8b0c9da5238855c8ca8d690b",
     "docs/CHAPTER_SCRIPTS.md": "a13697099becf84ef8299866ca1a0a700de922c6200ada1c6133399fa04a7cbf",
     "docs/COMMON_COMBOS.md": "8518c9d57cd1068bb8193115a969500c93fee9f427893f647b9863c0e1d48df4",
-    "docs/READER_GUIDE.md": "4cbf55365081c75c6f4efa53dfa291670bcc0900b7e52742a2163645b06073db",
+    "docs/READER_GUIDE.md": "19da110c90a4cc38b8fff5d17154f9283eb5748bbe7193b97593737f4d01fd70",
     "docs/READ_ONLY_ACCEPTANCE.md": "40cb0f1b2d01e788fac32b1424860fc0b19844bad16bc8e7aa457008f77b1a2a",
     "docs/READ_ONLY_TWS.md": "a75df619261faf16922bd46ff80e5152153adcc308b28498108f3680dd7d121d",
     "docs/TWS_GATEWAY_IBC_SETUP.md": "00d419d9a84b3d59c0142ffe20c32ca52ced427f96feee1678c320ae0cdd6fb8",
@@ -36,7 +36,7 @@
     "notebooks/connectivity/02_readonly_tws_quotes_greeks.ipynb": "42acc0852b089b525e16c5bbb75c7d3c8ab9018c552f2e0c53952803a1feda0b",
     "notebooks/strategies/00_common_combos_payoff_orders.ipynb": "ee24f209ec0ea75401f67e7a2ea93aa79882051cac1b2b06b5f50285c93f324b",
     "notebooks/strategies/01_portfolio_theta_beta_delta.ipynb": "38e085dc4a6e4a0d0281e497b2b008ac2f8734a18c6c222dc183da9802c02b53",
-    "pyproject.toml": "7f5b9c60a72d1001b29c24a9e414f5122e36e15f7ff2ef356dcefcb54b369642",
+    "pyproject.toml": "6f47c17bcd228246aec4c1f6028b33b673687edaf01f9ce2b66b7bc5e8a0a15f",
     "requirements-tested.txt": "77c343c9a5cc9cc5579178f8ad625895eebdcfbb60419fa1aaec2ae7019e4389",
     "scripts/ch15/check_connection.py": "88c3f158fc40a8d742330aa00310f1f2a77cb533463a51f8e5cf72d37c22d6da",
     "scripts/ch15/run_order_demos.py": "1a5afbd2fd518e99a531fe78adf2e8b5534502768d05b5bb8ecaa8cca181cae7",
@@ -79,8 +79,8 @@
     "tools/validate_offline_release.py": "e2e9ce57ff563b7116fcb316d37874d1fb3f62422ccbe7bfab64b21af3df1550"
   },
   "excluded": "Private development history; manuscript; credentials; real broker data; transcripts and screenshots of real sessions; the old order scripts that sent by default; research datasets and research-archive notebooks; unattended IBC launch scripts; automatic execution",
-  "version": "0.1.0-rc5",
-  "base_version": "0.1.0-rc4",
+  "version": "0.1.0-rc6",
+  "base_version": "0.1.0-rc5",
   "offline_source_commit": "b22748209ab62cc19a8a0c59002c244f30024286",
-  "chapter_scripts": "Paper-only Chapter 15-16 scripts (offline by default; explicit opt-in, DU/DF account match and typed confirmation required to connect or send); see docs/CHAPTER_SCRIPTS.md. Unreleased: version is unchanged."
+  "chapter_scripts": "Paper-only Chapter 15-16 scripts (offline by default; explicit opt-in, DU/DF account match and typed confirmation required to connect or send); see docs/CHAPTER_SCRIPTS.md."
 }

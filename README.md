@@ -58,7 +58,7 @@ Read the [common-combo guide](docs/COMMON_COMBOS.md), [third-party notices](THIR
 - Chapters 15–16: distinguish an offline order object from broker authorization, acknowledgment and execution.
 - Chapter 17 and Appendix C: classify evidence as offline, read-only, paper execution or not tested.
 
-Preview 0.1.0-rc5 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Unreleased additions for Chapters 15 and 16 (see [chapter scripts](docs/CHAPTER_SCRIPTS.md)): the paper-only order-demo and pre-close scripts under `scripts/`, the Chapter 16 notebooks, and the helper modules they import. They run offline by default; any connection or order needs explicit opt-in, a matching `DU`/`DF` Paper account and a typed confirmation. Archived connected strategy notebooks, the old order scripts, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
+Preview 0.1.0-rc6 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Added in rc6 for Chapters 15 and 16 (see [chapter scripts](docs/CHAPTER_SCRIPTS.md)): the paper-only order-demo and pre-close scripts under `scripts/`, the Chapter 16 notebooks, and the helper modules they import. They run offline by default; any connection or order needs explicit opt-in, a matching `DU`/`DF` Paper account and a typed confirmation. Archived connected strategy notebooks, the old order scripts, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
 
 ## Downloads and versions
 
