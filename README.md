@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/book-cover-ed2.jpg" alt="The 0DTE Options Handbook, Second Edition, by Bill Cui, PhD" width="320"></p>
+
 # The 0DTE Options Handbook — free companion code
 
 Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, and AI-Assisted Workflows*.
