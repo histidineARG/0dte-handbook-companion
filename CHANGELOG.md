@@ -1,6 +1,19 @@
+# Unreleased (branch add-ch15-ch16-companion-scripts; no version bump)
+
+Adds the Chapter 15 and 16 companion code the Second Edition cites: `scripts/ch15/` (read-only connection
+check, order-demo script and snippets), `scripts/ch24/preclose_risk_check.py` and `scripts/cron/crontab.example`,
+`notebooks/ch24/` (two examples that run an offline synthetic demo by default), and the modules
+`paper_guard`, `ai_tws`, `clock`, `orders`, `marketdata`, `contracts`, `pricing`, `greeks`, `demo` and
+`nb_support` under `src/handbook_ibkr/`. Every connection and every order needs explicit opt-in, a `DU`/`DF`
+Paper account that matches `EXPECTED_PAPER_ACCOUNT`, loopback host and a typed confirmation; orders default
+to `transmit=False`; no script flattens or closes positions. The market calendar is rule-based (no
+`pandas_market_calendars`). Offline tests run with the network blocked. `docs/CHAPTER_SCRIPTS.md` maps manuscript
+references to files. Also removes a machine name from two older documentation lines. See
+[docs/CHAPTER_SCRIPTS.md](docs/CHAPTER_SCRIPTS.md).
+
 # Public preview 0.1.0-rc5
 
-Fixes callback recording discovered during the Lightbox Paper acceptance run: ib_async 2.2.0 caches its price fast-path and some decoder callbacks before the helper wraps them. Rebind the decoder/client callbacks before connecting, and test actual decoded messages and the cached price path. RC4 could fail to record prices/data type and stop option selection despite a successful connection. No order-related functionality was added. RC4 is superseded for connected queries; the offline labs are unchanged.
+Fixes callback recording discovered during the limited Paper acceptance run: ib_async 2.2.0 caches its price fast-path and some decoder callbacks before the helper wraps them. Rebind the decoder/client callbacks before connecting, and test actual decoded messages and the cached price path. RC4 could fail to record prices/data type and stop option selection despite a successful connection. No order-related functionality was added. RC4 is superseded for connected queries; the offline labs are unchanged.
 
 # Public preview 0.1.0-rc4
 

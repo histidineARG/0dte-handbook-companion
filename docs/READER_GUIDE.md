@@ -32,9 +32,21 @@ Follow the [TWS, Gateway and optional IBC setup guide](TWS_GATEWAY_IBC_SETUP.md)
 
 Read the [implementation and evidence limits](READ_ONLY_TWS.md). Offline/mocked tests are separate from the [limited Paper connection check](READ_ONLY_ACCEPTANCE.md): delayed model fields were observed, but independent quotes and the full automatic notebook path remain unverified. Data may be delayed, frozen, missing or of unknown type. IBC is optional and its original upstream is retired/archived; manual startup remains sufficient. No unattended service or credential-bearing configuration is supplied.
 
+## Chapter 15-16 scripts (Paper only, offline by default)
+
+The [chapter scripts guide](CHAPTER_SCRIPTS.md) maps each file the book cites. Everything starts as an offline, synthetic demo:
+
+```bash
+python scripts/ch15/run_order_demos.py            # builds orders, sends nothing
+python scripts/ch15/check_connection.py --demo    # synthetic connection report
+python scripts/ch24/preclose_risk_check.py --demo # synthetic pre-close alerts (alerts only)
+```
+
+Notebooks: [Chapter 16 example 1](../notebooks/ch24/ch24_ex1_spxw_chain_delta_iv.ipynb) (chain, delta, IV) and [example 2](../notebooks/ch24/ch24_ex2_paper_iron_condor.ipynb) (iron condor, dry run by default). Connecting needs an explicit flag and your paper account code in `EXPECTED_PAPER_ACCOUNT`; orders also need the typed phrase `SEND TO PAPER`. Paper only; never a live account.
+
 ## Release scope and notices
 
-Read the [common-combo guide](COMMON_COMBOS.md), [third-party notices](../THIRD_PARTY_NOTICES.md), and [safe issue-reporting notes](../SECURITY.md). The candidate version is recorded in VERSION; the manifest identifies the source commit and hashes of distributed files. The payoff module distributed here contains only the pure functions used by these offline lessons. The repository starts with a sanitized export; private development history and account/order execution helpers are excluded.
+Read the [common-combo guide](COMMON_COMBOS.md), [third-party notices](../THIRD_PARTY_NOTICES.md), and [safe issue-reporting notes](../SECURITY.md). The candidate version is recorded in VERSION; the manifest identifies the source commit and hashes of distributed files. The payoff module distributed here contains only the pure functions used by these offline lessons. The repository starts with a sanitized export; private development history is excluded, and the account/order helpers are limited to the paper-only chapter scripts described in the chapter-scripts guide.
 
 ## How it connects to the book
 
@@ -44,7 +56,7 @@ Read the [common-combo guide](COMMON_COMBOS.md), [third-party notices](../THIRD_
 - Chapters 15–16: distinguish an offline order object from broker authorization, acknowledgment and execution.
 - Chapter 17 and Appendix C: classify evidence as offline, read-only, paper execution or not tested.
 
-Preview 0.1.0-rc5 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Archived connected strategy notebooks, order helpers, CLI execution paths, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
+Preview 0.1.0-rc5 contains the two offline labs, the explicitly enabled read-only Paper market-data notebook, setup guides and a credential-free IBC teaching template. Unreleased additions for Chapters 15 and 16 (see [chapter scripts](CHAPTER_SCRIPTS.md)): the paper-only order-demo and pre-close scripts under `scripts/`, the Chapter 16 notebooks, and the helper modules they import. They run offline by default; any connection or order needs explicit opt-in, a matching `DU`/`DF` Paper account and a typed confirmation. Archived connected strategy notebooks, the old order scripts, historical order demonstrations, research data and unattended IBC launch scripts remain outside this package.
 
 ## Downloads and versions
 
@@ -54,7 +66,7 @@ Source: [GitHub companion repository](https://github.com/histidineARG/0dte-handb
 
 The included code uses the repository's [MIT license](../LICENSE). The book text and cover are separate copyrighted works and are not included in the code download. Third-party datasets retain their own terms. Do not submit account information, credentials, private trading parameters or licensed option-chain exports in issues.
 
-Educational use only. No investment advice, execution service, live-activation tutorial or performance guarantee is provided. Orders shown in the lab are unresolved teaching objects with transmit disabled.
+Educational use only. No investment advice, execution service, live-activation tutorial or performance guarantee is provided. Orders shown in the offline labs are unresolved teaching objects with transmit disabled. The Chapter 15-16 scripts can place Paper orders only after explicit opt-in, a matching `DU`/`DF` account and a typed confirmation; never use them with a live account.
 
 `transmit=False` does not prevent an API request: passing an order to `placeOrder` can still create a held order in TWS. These objects must never be sent. The buy/write numeric limit is a non-economic placeholder; stock-option BAG price units are not verified by this lesson.
 

@@ -76,6 +76,16 @@ def run_notebook(path):
                 if inspect.isawaitable(result):
                     asyncio.run(result)
             count += 1
+    if path.parent.name == "ch24":
+        # Chapter 16 notebooks run the synthetic offline demo (handbook_ibkr.demo.DemoIB). They hold
+        # account-bearing demo order objects by design, so the unresolved/transmit-disabled checks
+        # below do not apply; what matters is that no network or real IB object was ever created
+        # (both are blocked above) and that the demo placed nothing.
+        demo = namespace["ib"]
+        assert type(demo).__name__ == "DemoIB" and demo.placed == []
+        module = sys.modules["handbook_ibkr.nb_support"]
+        assert Path(module.__file__).resolve().is_relative_to(ROOT / "src")
+        return {"code_cells": count, "orders_checked": 0, "unresolved_contracts_checked": 0}
     orders, contracts, visited = set(), set(), set()
 
     def inspect(value):
