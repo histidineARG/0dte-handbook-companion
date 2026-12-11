@@ -4,9 +4,11 @@
 
 Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, and AI-Assisted Workflows*.
 
+**The book is available now on Amazon Kindle: [The 0DTE Options Handbook: Strategies, Risk Management, and AI-Assisted Workflows](https://www.amazon.com/dp/B0HVMXMPZM).**
+
 Book website: [0dteoption.com](https://0dteoption.com/) · [Reader resources](https://0dteoption.com/resources/)
 
-Free companion code for the Second Edition. This is a public preview release while the book undergoes final author review. The book is sold separately; no purchase, receipt, email signup or GitHub account is required to download this code.
+Free companion code for the Second Edition. This is a public preview release of the code. The book is sold separately ([Kindle edition on Amazon](https://www.amazon.com/dp/B0HVMXMPZM)); no purchase, receipt, email signup or GitHub account is required to download this code.
 
 ## Start offline
 
