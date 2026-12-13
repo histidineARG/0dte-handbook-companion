@@ -9,15 +9,17 @@
 </p>
 
 <p align="center">
-  <a href="https://0dteoption.com"><strong>Book Website</strong></a>
+  <a href="https://0dteoption.com/"><strong>Book Website</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://0dteoption.com/calculator/"><strong>Interactive 0DTE Payoff Calculator</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://0dteoption.com/spx-spy/"><strong>SPX vs. SPY 0DTE Guide</strong></a>
-  <br>
   <a href="https://www.amazon.com/dp/B0HVMXMPZM"><strong>Kindle Edition</strong></a>
   &nbsp;·&nbsp;
   <a href="https://www.amazon.com/dp/B0HVMRJQVH"><strong>Paperback Edition</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://0dteoption.com/calculator/"><strong>Free 0DTE Calculator</strong></a>
+  <br>
+  <a href="https://0dteoption.com/zh/"><strong>中文版（简体 + 繁体电子版）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://0dteoption.com/spx-spy/"><strong>SPX vs. SPY 0DTE Guide</strong></a>
   &nbsp;·&nbsp;
   <a href="https://youtu.be/rrSEB7UHfHA"><strong>YouTube Video (SPX 0DTE Options Explained)</strong></a>
 </p>
@@ -33,7 +35,11 @@ Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, 
 
 **The paperback is available now on Amazon: [Paperback edition](https://www.amazon.com/dp/B0HVMRJQVH).**
 
+**Free 0DTE Calculator: [Interactive 0DTE Payoff Calculator](https://0dteoption.com/calculator/).**
+
 Book website: [0dteoption.com](https://0dteoption.com/) · [Reader resources](https://0dteoption.com/resources/)
+
+**Chinese Digital Edition:** [中文版（简体 + 繁体电子版）](https://0dteoption.com/zh/) by Bill Cui.
 
 Free companion code for the Second Edition. This is a public preview release of the code. The book is sold separately ([Kindle edition on Amazon](https://www.amazon.com/dp/B0HVMXMPZM)); no purchase, receipt, email signup or GitHub account is required to download this code.
 
