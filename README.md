@@ -1,5 +1,32 @@
 <p align="center"><img src="docs/assets/book-cover-ed2.jpg" alt="The 0DTE Options Handbook, Second Edition, by Bill Cui, PhD" width="320"></p>
 
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
+  <a href="https://github.com/histidineARG/0dte-handbook-companion/releases"><img alt="Release v0.1.0-rc8" src="https://img.shields.io/badge/release-v0.1.0--rc8-brightgreen.svg"></a>
+  <a href="https://www.python.org/downloads/"><img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB.svg?logo=python&amp;logoColor=white"></a>
+  <a href="https://jupyter.org/"><img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-Notebook-F37626.svg?logo=jupyter&amp;logoColor=white"></a>
+  <a href="https://0dteoption.com"><img alt="Website 0dteoption.com" src="https://img.shields.io/badge/website-0dteoption.com-111111.svg"></a>
+</p>
+
+<p align="center">
+  <a href="https://0dteoption.com/"><strong>Book Website</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HVMXMPZM"><strong>Kindle Edition</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HVMRJQVH"><strong>Paperback Edition</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://0dteoption.com/calculator/"><strong>Free 0DTE Calculator</strong></a>
+  <br>
+  <a href="https://0dteoption.com/zh/"><strong>中文版（简体 + 繁体电子版）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://0dteoption.com/spx-spy/"><strong>SPX vs. SPY 0DTE Guide</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://youtu.be/rrSEB7UHfHA"><strong>YouTube Video (SPX 0DTE Options Explained)</strong></a>
+</p>
+
+> [!WARNING]
+> For educational purposes only; not investment advice. Options involve substantial risk and are not suitable for every investor.
+
 # The 0DTE Options Handbook — free companion code
 
 Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, and AI-Assisted Workflows*.
@@ -8,9 +35,55 @@ Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, 
 
 **The paperback is available now on Amazon: [Paperback edition](https://www.amazon.com/dp/B0HVMRJQVH).**
 
+**Free 0DTE Calculator: [Interactive 0DTE Payoff Calculator](https://0dteoption.com/calculator/).**
+
 Book website: [0dteoption.com](https://0dteoption.com/) · [Reader resources](https://0dteoption.com/resources/)
 
+**Chinese Digital Edition:** [中文版（简体 + 繁体电子版）](https://0dteoption.com/zh/) by Bill Cui.
+
 Free companion code for the Second Edition. This is a public preview release of the code. The book is sold separately ([Kindle edition on Amazon](https://www.amazon.com/dp/B0HVMXMPZM)); no purchase, receipt, email signup or GitHub account is required to download this code.
+
+## Notebook directory
+
+Every `.ipynb` file in this repository is listed below. The badge opens that file on Google Colab from `main`.
+
+The offline labs import `handbook_ibkr` from `src/` ([`notebooks/strategies/00_common_combos_payoff_orders.ipynb`](notebooks/strategies/00_common_combos_payoff_orders.ipynb) and [`notebooks/strategies/01_portfolio_theta_beta_delta.ipynb`](notebooks/strategies/01_portfolio_theta_beta_delta.ipynb)). A local clone is the primary supported path: Python 3.12, a virtual environment outside this directory, and `requirements-tested.txt`, as in [Start offline](#start-offline). Colab loads the notebook only, so those imports need a first setup cell that clones the repo and installs that requirements file, then a working directory inside the clone (the labs walk upward until they find `pyproject.toml`):
+
+```python
+!git clone https://github.com/histidineARG/0dte-handbook-companion.git
+%cd 0dte-handbook-companion
+!pip install -r requirements-tested.txt
+```
+
+The read-only notebook and the Chapter 16 examples also import `handbook_ibkr` from `src/`. They stay offline unless you follow the Paper-only steps later in this file on your own machine. Opening a badge does not start a broker session. The other notebooks under `notebooks/chapters/` are the [research archive](#research-archive-chapter-notebooks-and-figure-scripts): they import helpers from `figures/scripts` and, for a full run, need `requirements-research.txt` and network access.
+
+| Notebook | Path | Open in Colab |
+| --- | --- | --- |
+| Common combos: expiry P/L and ib_async order objects (rev7) | [`notebooks/strategies/00_common_combos_payoff_orders.ipynb`](notebooks/strategies/00_common_combos_payoff_orders.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/strategies/00_common_combos_payoff_orders.ipynb) |
+| Whole-portfolio Theta and beta-weighted Delta | [`notebooks/strategies/01_portfolio_theta_beta_delta.ipynb`](notebooks/strategies/01_portfolio_theta_beta_delta.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/strategies/01_portfolio_theta_beta_delta.ipynb) |
+| 02 · Read-only Paper TWS / IB Gateway: connection, quotes and Greeks | [`notebooks/connectivity/02_readonly_tws_quotes_greeks.ipynb`](notebooks/connectivity/02_readonly_tws_quotes_greeks.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/connectivity/02_readonly_tws_quotes_greeks.ipynb) |
+| Chapter 1 — Introduction | [`notebooks/chapters/ch01_introduction.ipynb`](notebooks/chapters/ch01_introduction.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch01_introduction.ipynb) |
+| Chapter 2 — Performance Metrics | [`notebooks/chapters/ch02_performance_metrics.ipynb`](notebooks/chapters/ch02_performance_metrics.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch02_performance_metrics.ipynb) |
+| Chapter 3 — Investment Strategies, Hypotheses, and Analysis Tools | [`notebooks/chapters/ch03_investment_strategies.ipynb`](notebooks/chapters/ch03_investment_strategies.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch03_investment_strategies.ipynb) |
+| Chapter 4 — Option Trading Basics | [`notebooks/chapters/ch04_option_trading_basics.ipynb`](notebooks/chapters/ch04_option_trading_basics.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch04_option_trading_basics.ipynb) |
+| Chapter 5 — SPY in the Past 30 Years (Edition 2: the past 33 years) | [`notebooks/chapters/ch05_spy_past_30_years.ipynb`](notebooks/chapters/ch05_spy_past_30_years.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch05_spy_past_30_years.ipynb) |
+| Chapter 6 — Return Boosters for SPY | [`notebooks/chapters/ch06_return_boosters.ipynb`](notebooks/chapters/ch06_return_boosters.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch06_return_boosters.ipynb) |
+| Chapter 7 — 0DTE: The Ultimate ROI Booster | [`notebooks/chapters/ch07_0dte_roi_booster.ipynb`](notebooks/chapters/ch07_0dte_roi_booster.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch07_0dte_roi_booster.ipynb) |
+| Chapter 11 — 2023–2026: How the 0DTE Market Changed (overview) | [`notebooks/chapters/ch11_how_the_0dte_market_changed.ipynb`](notebooks/chapters/ch11_how_the_0dte_market_changed.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch11_how_the_0dte_market_changed.ipynb) |
+| Chapter 12 — Volume: 0DTE Becomes the Majority of SPX Trading | [`notebooks/chapters/ch12_0dte_volume_majority_of_spx.ipynb`](notebooks/chapters/ch12_0dte_volume_majority_of_spx.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch12_0dte_volume_majority_of_spx.ipynb) |
+| Chapter 13 — More Underlyings with Daily Expirations | [`notebooks/chapters/ch13_more_underlyings_daily_expirations.ipynb`](notebooks/chapters/ch13_more_underlyings_daily_expirations.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch13_more_underlyings_daily_expirations.ipynb) |
+| Chapter 14 — VIX1D: A One-Day Volatility Index | [`notebooks/chapters/ch14_vix1d_one_day_volatility_index.ipynb`](notebooks/chapters/ch14_vix1d_one_day_volatility_index.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch14_vix1d_one_day_volatility_index.ipynb) |
+| Chapter 15 — XSP and the Smaller S&P 500 Contracts | [`notebooks/chapters/ch15_xsp_and_smaller_spx_contracts.ipynb`](notebooks/chapters/ch15_xsp_and_smaller_spx_contracts.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch15_xsp_and_smaller_spx_contracts.ipynb) |
+| Chapter 16 — Trading Hours: Closer to 24 Hours a Day, Five Days a Week | [`notebooks/chapters/ch16_near_24x5_trading_hours.ipynb`](notebooks/chapters/ch16_near_24x5_trading_hours.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch16_near_24x5_trading_hours.ipynb) |
+| Chapter 17 — The Pattern Day Trader Rule Is Gone | [`notebooks/chapters/ch17_end_of_pattern_day_trader_rule.ipynb`](notebooks/chapters/ch17_end_of_pattern_day_trader_rule.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch17_end_of_pattern_day_trader_rule.ipynb) |
+| Chapter 18 — Broker Changes | [`notebooks/chapters/ch18_broker_changes.ipynb`](notebooks/chapters/ch18_broker_changes.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch18_broker_changes.ipynb) |
+| Chapter 19 — Stress Test: Monday, August 5, 2024 | [`notebooks/chapters/ch19_stress_test_aug_5_2024.ipynb`](notebooks/chapters/ch19_stress_test_aug_5_2024.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch19_stress_test_aug_5_2024.ipynb) |
+| Chapter 20 — Did 0DTE Options Make Markets More Fragile? | [`notebooks/chapters/ch20_did_0dte_make_markets_fragile.ipynb`](notebooks/chapters/ch20_did_0dte_make_markets_fragile.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch20_did_0dte_make_markets_fragile.ipynb) |
+| Chapter 21 — Bull-Market Regime Bias in 0DTE Short-Premium Win Rates | [`notebooks/chapters/ch21_bull_regime_bias_0dte_win_rates.ipynb`](notebooks/chapters/ch21_bull_regime_bias_0dte_win_rates.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch21_bull_regime_bias_0dte_win_rates.ipynb) |
+| Chapter 22 — Presidential Statements, Overnight Gaps and Intraday Swings, 2018–2026 | [`notebooks/chapters/ch22_presidential_statements_gaps_swings.ipynb`](notebooks/chapters/ch22_presidential_statements_gaps_swings.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch22_presidential_statements_gaps_swings.ipynb) |
+| Chapter 23 — Mag 7 Concentration, SPY/SPX Beta, and Strike Selection | [`notebooks/chapters/ch23_mag7_concentration_beta_strikes.ipynb`](notebooks/chapters/ch23_mag7_concentration_beta_strikes.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch23_mag7_concentration_beta_strikes.ipynb) |
+| Chapter 16 · Example 1 — From a prompt to an SPXW 0DTE chain, deltas and an IV smile | [`notebooks/chapters/ch24_ex1_spxw_chain_delta_iv.ipynb`](notebooks/chapters/ch24_ex1_spxw_chain_delta_iv.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch24_ex1_spxw_chain_delta_iv.ipynb) |
+| Chapter 16 · Example 2 — An AI-built iron condor, sent only to the PAPER account | [`notebooks/chapters/ch24_ex2_paper_iron_condor.ipynb`](notebooks/chapters/ch24_ex2_paper_iron_condor.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/histidineARG/0dte-handbook-companion/blob/main/notebooks/chapters/ch24_ex2_paper_iron_condor.ipynb) |
 
 ## Start offline
 
