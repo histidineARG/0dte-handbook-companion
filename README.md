@@ -27,21 +27,23 @@
 > [!WARNING]
 > For educational purposes only; not investment advice. Options involve substantial risk and are not suitable for every investor.
 
-# The 0DTE Options Handbook — free companion code
+# The 0DTE Options Handbook — Second Edition companion code
 
-Companion to the Second Edition by Bill Cui, PhD: *Strategies, Risk Management, and AI-Assisted Workflows*.
+By Bill Cui, PhD · *Strategies, Risk Management, and AI-Assisted Workflows*.
 
-**The book is available now on Amazon Kindle: [The 0DTE Options Handbook: Strategies, Risk Management, and AI-Assisted Workflows](https://www.amazon.com/dp/B0HVMXMPZM).**
+The Second Edition connects market evidence and options strategies with portfolio-risk analysis, selected Python learning calculations, and human-reviewed AI/IBKR workflow examples.
 
-**The paperback is available now on Amazon: [Paperback edition](https://www.amazon.com/dp/B0HVMRJQVH).**
+**[Buy Kindle on Amazon](https://www.amazon.com/dp/B0HVMXMPZM) · [Buy Paperback on Amazon](https://www.amazon.com/dp/B0HVMRJQVH)**
+
+**[Read a free sample](https://0dteoption.com/sample/?utm_source=github&utm_medium=readme&utm_campaign=second_edition) · [See what changed in the Second Edition](https://0dteoption.com/whats-new/?utm_source=github&utm_medium=readme&utm_campaign=second_edition)**
+
+The book and this public preview of the companion code are separate. No book purchase, receipt, email signup or GitHub account is required to download the code. Start with the documented offline learning path; it does not require a broker account. The notebooks cover selected calculations, not every dataset or result in the book.
 
 **Free 0DTE Calculator: [Interactive 0DTE Payoff Calculator](https://0dteoption.com/calculator/).**
 
 Book website: [0dteoption.com](https://0dteoption.com/) · [Reader resources](https://0dteoption.com/resources/)
 
 **Chinese Digital Edition:** [中文版（简体 + 繁体电子版）](https://0dteoption.com/zh/) by Bill Cui.
-
-Free companion code for the Second Edition. This is a public preview release of the code. The book is sold separately ([Kindle edition on Amazon](https://www.amazon.com/dp/B0HVMXMPZM)); no purchase, receipt, email signup or GitHub account is required to download this code.
 
 ## Notebook directory
 
